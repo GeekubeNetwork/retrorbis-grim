@@ -14,32 +14,39 @@
 
 **RetrOrbis for Grim Fandango** is a graphics, display, and quality-of-life mod for *Grim Fandango Remastered* on Windows. It is a lightweight 32-bit `glu32.dll` proxy placed next to `GrimFandango.exe` that adds HD assets, per-room lighting and reflections, CRT emulation, Extended 16:9 widescreen, movie post-processing, and an in-game control panel.
 
-It can be installed in one click with **RetrOrbis Launcher** or manually with no installer, and no original game file is modified.
+Install the full mod and HD Assets Pack in one click with **RetrOrbis Launcher**, or install the Mod Pack manually and use **RetrOrbis Launcher** to unpack the `.retrorbis` HD Assets Pack. No original game file is ever modified.
 
 ## Features
 
 | Area | Details |
 | --- | --- |
-| **HD Assets** | HD backgrounds (PNG), animated `.bm` doors and props, standalone HD sprites, and Media Foundation HD `.snm` movies, with automatic memory management for the 32-bit address space. |
-| **Scene Lighting, Reflections & Particles** | Per-room character reflections, painted-lamp glow, character light probes, depth-guided background occlusion, and stateless ambient particles driven by `retrorbis_grim-scene.tsv`. |
-| **Looks, Shaders & CRT Emulation** | Custom post-processing shaders, curated visual Looks, per-zone color grading (`retrorbis_grim-zones.tsv`), curved CRT and scanlines, glass vignette, chromatic aberration, film grain, bloom, and smooth cross-fade transitions controlled by a global **Transition Speed** slider. |
-| **Extended 16:9 Widescreen** | True 16:9 presentation with adaptive edge curve, mouse and cursor remapping, and playable side areas. |
-| **Movie Post-Processing** | Optional debanding, FidelityFX-style CAS sharpening, and 16:9 framing for in-game movies. |
-| **Playtime Tracker** | Automatic session and cumulative playtime and launch counter stored in `RetrOrbis/grim/stats.toml`. |
-| **In-Game Panel (F10) & HUD Icon** | Art Deco **Calavera Café Royale** theme (plus Classic and Slate palettes), live user presets, real-time search, a clickable top-right pre-CRT **RetrOrbis logo icon** (hidden automatically during movies and the Welcome screen), customizable keybinds (`RetrOrbis/grim/config/keybinds.toml`), and externalized UI strings (`lang/en.toml`, `lang/it.toml`) with built-in fallback. |
-| **Hidden Easter Eggs** | Secret cheat-style codes, a hidden retro shader, and rare surprises tucked inside the F10 panel for true Grim veterans — no spoilers, happy hunting! |
+| **HD Assets** | Full HD reconstruction pipeline covering PNG backgrounds, animated `.bm` doors and props, standalone HD sprites, and Media Foundation HD `.snm` movies, with automatic memory budgeting tailored for the 32-bit address space. |
+| **Scene Lighting, Reflections & Particles** | Per-room character reflections, painted-lamp glow, character light probes, rim lighting, contact shadows, atmospheric fog, depth-guided background occlusion, and stateless ambient particles driven by `retrorbis_grim-scene.tsv`. |
+| **Looks, Custom Shaders & CRT Emulation** | Custom OpenGL post-processing shaders, curated built-in Looks, per-zone color grading (`retrorbis_grim-zones.tsv`), curved CRT glass, scanlines, RGB shadow mask, glass glare and vignette, chromatic aberration, bloom, film grain, and smooth cross-fade dissolves controlled by the global **Transition Speed** setting. |
+| **User Presets & Custom Looks** | Create, load, delete, and reset unlimited personal Look presets stored as clean `.toml` files under `RetrOrbis/grim/presets/`, with live **Custom** look tracking and one-click reset to any built-in Look. |
+| **Extended 16:9 Widescreen** | True 16:9 presentation with adaptive edge curvature, accurate mouse and cursor remapping, playable side areas, and live `F9` toggling. |
+| **Movie Post-Processing** | Optional debanding, FidelityFX-style CAS sharpening (for both movies and gameplay), and 16:9 framing for in-game cutscenes. |
+| **Hotkeys & Live Controls** | Instant **Original vs. Remastered A/B** comparison (`F12`), lossless **PNG Screenshots** (`F8`) saved to `RetrOrbis/grim/screenshots/`, **CRT Degauss** wave & monitor OSD (`F4`), CRT toggle (`F5`), Scene effects toggle (`F6`), and full hotkey customization via `RetrOrbis/grim/config/keybinds.toml` or RetrOrbis Launcher. |
+| **In-Game Panel (F10) & Pre-CRT HUD Icon** | Art Deco control panel with **3 themes** (*Noir & Gold*, *Calavera Café*, *Calavera Café Royale*), adjustable **Panel Opacity** (40%–100%), scalable **Text Size**, **FPS Counter**, **real-time Search**, live **English / Italian** language switching backed by editable `.toml` files (`lang/en.toml`, `lang/it.toml`), and a clickable top-right pre-CRT **RetrOrbis logo icon** that auto-hides during movies and the Welcome screen. |
+| **Playtime Tracker** | Automatic current-session timer, cumulative total playtime, and launch counter stored in `RetrOrbis/grim/stats.toml`. |
+| **Zero-Touch & Legacy Compatibility** | Leaves every original game file untouched, keeps all runtime data inside `RetrOrbis/grim/`, and automatically reads legacy `retrorbis_grim.toml` and `Mods/` paths when upgrading from older installations. |
+| **Hidden Easter Eggs** | Deep inside the `F10` panel lies a noir treasure hunt built for true *Grim Fandango* veterans — secret codes, hidden retro shaders, interactive surprises, and subtle clues tucked quietly into the interface. Keep your eyes peeled, read the whispers, and see what `Search` remembers. *Zero spoilers — happy hunting!* |
 
 ## Installation
 
 ### 1-Click Install with RetrOrbis Launcher (Recommended)
 
-Install and update directly through **RetrOrbis Launcher**. It verifies your original game files, downloads and reassembles the `.retrorbis` HD Assets Delta Pack (`retrorbis-grim-hd-assets.retrorbis`) automatically, and preserves your settings and custom keybinds across updates.
+The fastest and cleanest way to install and maintain the mod is through **RetrOrbis Launcher**:
+
+- **Original File Verification:** Checks your *Grim Fandango Remastered* installation before touching anything.
+- **Automatic Mod & HD Assets Setup:** Downloads the latest Mod Pack and automatically downloads, reassembles, and unpacks the `.retrorbis` HD Assets Delta Pack (`retrorbis-grim-hd-assets.retrorbis`) into `RetrOrbis/grim/assets/`.
+- **Safe Updates & Clean Uninstall:** Updates the mod in one click while preserving your `retrorbis_grim.toml`, custom `keybinds.toml`, saved presets, and playtime stats — and removes everything cleanly on uninstall without altering original game files.
 
 ### Manual Installation
 
-1. **Install the Mod Pack.** Open `retrorbis-grim-v1.0.0.zip`, open the `retrorbis-grim-v1.0.0/` folder inside it, and copy its contents (`glu32.dll` and the `RetrOrbis/` folder) into your *Grim Fandango Remastered* folder, next to `GrimFandango.exe`. The Mod Pack includes all read-only data tables under `RetrOrbis/grim/data/`.
-2. **Add the HD Assets (Optional, Recommended).** Use **RetrOrbis Launcher** to install and unpack `retrorbis-grim-hd-assets.retrorbis` (distributed as `.part01` and `.part02` on GitHub Releases) into `RetrOrbis/grim/assets/`. *Download once — compatible with all releases.*
-3. **Launch the Game.** Press `F10` or click the top-right **RetrOrbis logo icon** to open the control panel.
+1. **Install the Mod Pack.** Download `retrorbis-grim-v1.0.0.zip`, open the `retrorbis-grim-v1.0.0/` folder inside the archive, and copy `glu32.dll` together with the entire `RetrOrbis/` folder into your *Grim Fandango Remastered* directory, right next to `GrimFandango.exe`. All read-only lookup tables (`RetrOrbis/grim/data/`) and language files (`RetrOrbis/grim/lang/`) are included.
+2. **Install the HD Assets Pack.** The HD backgrounds, animated props, sprites, and movies are shipped as a separate `.retrorbis` Delta Pack (`retrorbis-grim-hd-assets.retrorbis`, split into `.part01` and `.part02` on GitHub Releases). Use **RetrOrbis Launcher** to install and unpack it into `RetrOrbis/grim/assets/`. *Download once — the HD Assets Pack stays compatible across all future mod releases.*
+3. **Launch & Configure.** Start *Grim Fandango Remastered* normally. Press `F10` (or click the top-right **RetrOrbis logo icon**) to open the control panel, pick your favorite Look, and tweak any setting live.
 
 ### Installed Layout
 
