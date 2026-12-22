@@ -450,5 +450,70 @@ constexpr Tr SEC_RB_ROOM_FMT = {"Current Room: %s", "Stanza Attuale: %s"};
 constexpr Tr SEC_RB_PRESETS_FMT = {"Saved Presets: %d", "Preset Salvati: %d"};
 constexpr Tr SEC_RB_LOOK_FMT = {"Active Look: %s", "Look Attivo: %s"};
 constexpr Tr SEC_RB_THEME_FMT = {"Theme: %s", "Tema: %s"};
+// ---- additional secret codes & F10 spoiler-free clues
+constexpr Tr SEC_CALAVERA_TITLE = {"Calavera — Silver Screen Noir", "Calavera — Cinema Noir"};
+constexpr Tr SEC_CALAVERA_NOTE = {"Bathes the Land of the Dead in 1940s silver-halide monochrome with crisp contrast and fine cinema grain, without overwriting your saved Look.", "Avvolge la Terra dei Morti in un bianco e nero cinematografico anni '40 ad alto contrasto e grana fine, senza sovrascrivere il Look salvato."};
+constexpr Tr SEC_CALAVERA_BUTTON = {"Enable Silver Screen Noir##retrorbis_secret_calavera", "Attiva Cinema Noir##retrorbis_secret_calavera"};
+constexpr Tr SEC_CALAVERA_BUTTON_OFF = {"Disable Silver Screen Noir##retrorbis_secret_calavera_off", "Disattiva Cinema Noir##retrorbis_secret_calavera_off"};
+constexpr Tr SEC_CALAVERA_ON = {"Calavera Silver Screen Noir is active.", "La modalità Cinema Noir Calavera è attiva."};
+constexpr Tr NOIR_TOGGLE = {"Calavera Silver Screen Noir##retrorbis_noir_on", "Cinema Noir Calavera##retrorbis_noir_on"};
+constexpr Tr NOIR_OSD_ON = {"CALAVERA NOIR: ON", "CALAVERA NOIR: ATTIVO"};
+constexpr Tr NOIR_OSD_OFF = {"CALAVERA NOIR: OFF", "CALAVERA NOIR: SPENTO"};
+constexpr Tr SEC_BC_TITLE = {"The Blue Casket — Open Mic", "The Blue Casket — Palco Aperto"};
+constexpr Tr SEC_BC_NOTE = {"Espresso steam, snapped fingers, and midnight ink down by the Rubacava docks.", "Vapore di espresso, schiocchi di dita e inchiostro di mezzanotte sul molo di Rubacava."};
+constexpr Tr SEC_BC_BUTTON = {"Recite Verse##retrorbis_secret_bc", "Recita Verso##retrorbis_secret_bc"};
+constexpr Tr SEC_BW_TITLE = {"Bone Wagon Overdrive", "Bone Wagon Overdrive"};
+constexpr Tr SEC_BW_NOTE = {"Supercharged headers, white-hot pipes, and enough torque to rattle the phosphor off a CRT.", "Collettori sovralimentati, scarichi incandescenti e abbastanza coppia da scuotere i fosfori di un CRT."};
+constexpr Tr SEC_BW_BUTTON = {"Rev the Engine##retrorbis_secret_bw", "Dai Gas al Motore##retrorbis_secret_bw"};
+constexpr Tr SEC_BW_OSD = {"BONE WAGON: OVERDRIVE!", "BONE WAGON: OVERDRIVE!"};
+constexpr Tr SEC_BW_REVS_FMT = {"Session Revs: %d", "Sgasate nella Sessione: %d"};
+constexpr Tr SEC_MECHE_TITLE = {"Golden Embers of Rubacava", "Scintille Dorate di Rubacava"};
+constexpr Tr SEC_MECHE_NOTE = {"A quiet toast across the harbor fog — may the golden lights of the pier never fade.", "Un brindisi silenzioso nella nebbia del porto — che le luci dorate del molo non si spengano mai."};
+constexpr Tr SEC_MECHE_BUTTON = {"Enable Golden Embers##retrorbis_secret_meche", "Attiva Scintille Dorate##retrorbis_secret_meche"};
+constexpr Tr SEC_MECHE_BUTTON_OFF = {"Disable Golden Embers##retrorbis_secret_meche_off", "Disattiva Scintille Dorate##retrorbis_secret_meche_off"};
+constexpr Tr SEC_MECHE_ON = {"Golden Embers are drifting across F10.", "Le Scintille Dorate brillano sul pannello F10."};
+constexpr Tr SEC_SCYTHE_TITLE = {"The Reaper's Ledger", "Il Registro del Mietitore"};
+constexpr Tr SEC_SCYTHE_NOTE = {"Every doorway crossed in the Land of the Dead leaves a mark in cold silver.", "Ogni soglia varcata nella Terra dei Morti lascia un segno in argento vivo."};
+constexpr Tr SEC_SCYTHE_ROOMS_FMT = {"Unique Rooms Visited: %d", "Stanze Uniche Visitate: %d"};
+constexpr Tr SEC_SCYTHE_CUR_FMT = {"Current Room: %s", "Stanza Attuale: %s"};
+constexpr Tr SEC_SCYTHE_BUTTON = {"Sharpen Scythe##retrorbis_secret_scythe", "Affila la Falce##retrorbis_secret_scythe"};
+constexpr Tr SEARCH_CLUE_TIP = {"Search remembers more than settings...", "La ricerca ricorda più delle sole impostazioni..."};
+constexpr Tr SEC_BC_VERSES[5] = {
+    {"Smoke curls slow above the espresso cup; even hollow ribs remember how to hum.", "Il fumo sale lento sopra l'espresso; persino le costole vuote ricordano come vibrare."},
+    {"Fog on the harbor, neon on the tide; a skeleton walks where the living hide.", "Nebbia sul porto, neon sulla marea; uno scheletro cammina dove i vivi si nascondono."},
+    {"Snap your fingers twice for the midnight train; no ticket buys back the rain.", "Schiocca le dita due volte per il treno di mezzanotte; nessun biglietto ricompra la pioggia."},
+    {"Chalk on the slate, ink on the bone; we all drink black when we drink alone.", "Gesso sull'ardesia, inchiostro sull'osso; beviamo tutti nero quando beviamo soli."},
+    {"Jazz in the cellar, rust on the pier; the afterlife lasts for four long years.", "Jazz in cantina, ruggine sul molo; l'aldilà dura quattro lunghi anni."},
+};
+constexpr Tr F10_CLUES[13] = {
+    {"Whisper: The foggy harbor town of Year Two still keeps a back room open.", "Sussurro: La cittadina nebbiosa del secondo anno tiene ancora aperto un retrobottega."},
+    {"Whisper: First-class souls ask at the window for the fastest train to the Ninth Underworld.", "Sussurro: Le anime di prima classe chiedono allo sportello il treno più veloce per il Nono Sottosuolo."},
+    {"Whisper: A certain big orange mechanic can never resist a loud engine.", "Sussurro: Un certo grande meccanico arancione non sa mai resistere a un motore rombante."},
+    {"Whisper: Speak the name of the hot-rod itself when you want pure overdrive.", "Sussurro: Pronuncia il nome della fuoriserie stessa se cerchi il vero overdrive."},
+    {"Whisper: Even the coldest ledger blooms when you name the forbidden marigold toxin.", "Sussurro: Persino il registro più freddo fiorisce se nomini il veleno proibito di calendula."},
+    {"Whisper: Ask for the ledger's older title, or the city where the journey begins.", "Sussurro: Chiedi del titolo più antico del registro, o della città dove inizia il viaggio."},
+    {"Whisper: Type the year this journey first arrived to step back to 320x240.", "Sussurro: Scrivi l'anno in cui iniziò questo viaggio per tornare a 320x240."},
+    {"Whisper: The silver screen still remembers the salesman's surname in monochrome.", "Sussurro: Il grande schermo ricorda ancora il cognome del venditore in bianco e nero."},
+    {"Whisper: Beatnik poets gather after midnight in a club named after a blue box.", "Sussurro: I poeti beatnik si ritrovano a mezzanotte in un locale dal nome blu."},
+    {"Whisper: Whisper her name into Search to watch golden harbor embers drift by.", "Sussurro: Sussurra il suo nome nella ricerca per veder brillare scintille dorate dal porto."},
+    {"Whisper: Every travel agent carries a curved blade that keeps its own tally.", "Sussurro: Ogni agente di viaggio porta una lama ricurva che tiene il proprio conto."},
+    {"Whisper: Curious how many hours you have spent on the clock? Ask Search.", "Sussurro: Curioso di sapere quante ore hai passato in servizio? Chiedilo alla ricerca."},
+    {"Whisper: Even the makers of this mod left a badge behind for those who ask by name.", "Sussurro: Anche gli autori di questa mod hanno lasciato un distintivo per chi li chiama per nome."},
+};
+constexpr Tr SEC_CLUES[13] = {
+    {"Next clue: First-class travelers always ask for the express ticket.", "Prossimo indizio: I viaggiatori di prima classe chiedono sempre il biglietto espresso."},
+    {"Next clue: Before boarding, check in with the mechanic who built the wheels.", "Prossimo indizio: Prima di salire, fai un salto dal meccanico che ha costruito le ruote."},
+    {"Next clue: The mechanic's prized hot-rod answers to its own two-word name.", "Prossimo indizio: La fuoriserie del meccanico risponde al proprio nome."},
+    {"Next clue: Beyond the marigolds, someone waits by the golden harbor lights.", "Prossimo indizio: Oltre le calendule, qualcuno attende tra le luci dorate del porto."},
+    {"Next clue: The Department keeps strict track of every hour spent on the job.", "Prossimo indizio: Il Dipartimento tiene il conto esatto di ogni ora passata in servizio."},
+    {"Next clue: Every doorway you cross is tallied by the agent's sharpest tool.", "Prossimo indizio: Ogni soglia che varchi viene segnata dallo strumento più affilato dell'agente."},
+    {"Next clue: All roads in Year Two lead back to a foggy port town.", "Prossimo indizio: Nel secondo anno tutte le strade riportano a una città portuale nella nebbia."},
+    {"Next clue: Ask for the name on the orbital badge to inspect the mod's vitals.", "Prossimo indizio: Cerca il nome sul badge orbitale per leggere i parametri della mod."},
+    {"Next clue: If monochrome feels too crisp, try the year it all began.", "Prossimo indizio: Se il bianco e nero ti sembra troppo nitido, prova l'anno in cui tutto ebbe inizio."},
+    {"Next clue: Step out of the beatnik club and into the salesman's monochrome shadow.", "Prossimo indizio: Esci dal locale beatnik ed entra nell'ombra in bianco e nero del venditore."},
+    {"Next clue: Beware the bloom that turns even steel and bone into marigolds.", "Prossimo indizio: Temi il fiore che trasforma persino acciaio e ossa in calendule."},
+    {"Next clue: Down by the docks, midnight poets snap their fingers in a cobalt room.", "Prossimo indizio: Giù al molo, i poeti di mezzanotte schioccano le dita in un locale blu."},
+    {"Next clue: Some ledgers carry an older name — or the city where souls start out.", "Prossimo indizio: Certi registri portano un nome più antico — o la città da cui partono le anime."},
+};
 }  // namespace S
 

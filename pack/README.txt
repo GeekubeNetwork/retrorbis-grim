@@ -7,9 +7,9 @@ INSTALL
 1. Extract glu32.dll and the RetrOrbis\ folder from this pack into your
    Grim Fandango Remastered folder (next to GrimFandango.exe). This pack
    includes all read-only data tables under RetrOrbis\grim\data\.
-2. (Optional, recommended) Extract the separate HD assets pack
-   (retrorbis-grim-hd-assets.zip — Download once — compatible with all releases.)
-   into the same Grim Fandango Remastered folder to populate RetrOrbis\grim\assets\.
+2. Install the HD Assets Pack (retrorbis-grim-hd-assets.retrorbis, distributed as
+   .part01 and .part02 on GitHub Releases) using RetrOrbis Launcher into
+   RetrOrbis\grim\assets\. Download once — compatible with all releases.
 3. Launch the game. Press F10 or click the top-right RetrOrbis logo icon
    to open the control panel.
 
@@ -20,7 +20,7 @@ WHAT IS NEW IN 1.0.0
   mod packs, so custom keybinds survive mod updates.
 - Dynamic Welcome box hotkeys: the Welcome key list and Open Panel button now
   display the active keybinds read from retrorbis_grim.toml / keybinds.toml
-  (with updated build date 2026-12-21).
+  (with updated build date 2026-12-22).
 - Minimal Release logging: routine file-open traces, per-room/decoder/sampler
   diagnostics, 16:9 cursor/state logs, periodic GPU/memory heartbeats, and
   hitch traces are gated behind verbose/Debug logging, keeping Release logs

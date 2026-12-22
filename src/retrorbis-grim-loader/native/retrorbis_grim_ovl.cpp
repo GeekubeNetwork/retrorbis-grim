@@ -140,6 +140,7 @@ struct RetrOrbisOvl {
     unsigned playtime_total_sec;   // in: cumulative total playtime in seconds
     unsigned playtime_launches;    // in: cumulative launch count
     int demake_on;           // in/out: 1 = PS1 1998 Demake Mode active (session toggle, never overwrites saved Look)
+    int noir_on;             // in/out: 1 = Calavera Silver Screen Noir Mode active (session toggle, never overwrites saved Look)
     int ui_hud_button;       // in/out: 1 = show top-right RetrOrbis HUD button (toml ui_hud_button, default 1)
     int movie_playing;       // in: 1 = any movie playing right now (auto-hide HUD button)
     int want_text_input;     // out: 1 = an F10 text field currently has keyboard focus (suppresses global hotkeys)
@@ -519,6 +520,8 @@ void degauss_osd_draw(int w);
 int secret_code();
 void secret_card(RetrOrbisOvl* s);
 void sproutella_petals();
+void golden_embers();
+void track_visited_room(const char* room);
 void draw_title_bar(const char* title);
 void diamond(ImDrawList* dl, ImVec2 c, float r, ImU32 col);
 bool deeds_variant(int month, int day, unsigned roll);
@@ -528,9 +531,10 @@ extern long g_dg_seen;
 extern volatile long g_dg_note;
 extern bool g_wel_prev, g_f10_prev, g_wel_deeds, g_f10_deeds, g_deeds_unlocked;
 extern int g_quip;
+extern int g_f10_clue;
 void local_date(int& y, int& m, int& d);
 unsigned egg_roll();
-enum { SEC_NONE = 0, SEC_RUBACAVA, SEC_NUMBER9, SEC_GLOTTIS, SEC_SPROUTELLA, SEC_DEEDS, SEC_1998, SEC_RETRORBIS, SEC_PLAYTIME };
+enum { SEC_NONE = 0, SEC_RUBACAVA, SEC_NUMBER9, SEC_GLOTTIS, SEC_SPROUTELLA, SEC_DEEDS, SEC_1998, SEC_RETRORBIS, SEC_PLAYTIME, SEC_CALAVERA, SEC_BLUECASKET, SEC_BONEWAGON, SEC_MECHE, SEC_SCYTHE };
 void osd_show(const char* text);
 void osd_draw(int w);
 void fmt_dur(unsigned sec, char* out, int cap);
@@ -810,6 +814,7 @@ void search_begin_frame() {
     if (st) memmove(g_q, g_q + st, strlen(g_q + st) + 1);
     g_searching = g_q[0] != 0;
     if (g_was_searching && !g_searching) for (int i = 0; i < 16; i++) g_cat_reset[i] = true;
+    if (!g_searching || secret_code() != SEC_NONE) for (int i = 0; i < 16; i++) g_cat_hits_prev[i] = 0;
     g_was_searching = g_searching;
     g_total_hits = 0;
 }
@@ -879,6 +884,7 @@ bool cat_begin(int idx, const S::Tr& name) {
         if (idx == kCatDebug) g_dbg_open = open;
         return open;
     }
+    if (secret_code() != SEC_NONE) { g_count_only = false; g_cat_all = false; return false; }
     g_cat_all = label_match(T(name));
     if (g_cat_hits_prev[idx] > 0 || g_cat_all) { ImGui::SetNextItemOpen(true, ImGuiCond_Always); title_push(1.16f); section_header(lb, 0); title_pop(); royale_header_caps(); }
     else g_count_only = true;
@@ -907,6 +913,7 @@ bool Button(const char* l) { return show(l) && ImGui::Button(l); }
 bool Combo(const char* l, int* v, const char* items) { return show(l) && ImGui::Combo(l, v, items); }
 bool Combo(const char* l, int* v, const char* const items[], int n) { return show(l) && ImGui::Combo(l, v, items, n); }
 void Text(const char* fmt, ...) { char b[1024]; va_list ap; va_start(ap, fmt); fmt_to(b, sizeof b, fmt, ap); va_end(ap); if (show(b)) ImGui::TextUnformatted(b); }
+void TextLive(const char* match_label, const char* fmt, ...) { char b[1024]; va_list ap; va_start(ap, fmt); fmt_to(b, sizeof b, fmt, ap); va_end(ap); if (show(match_label)) ImGui::TextUnformatted(b); }
 void TextDisabled(const char* fmt, ...) { char b[1024]; va_list ap; va_start(ap, fmt); fmt_to(b, sizeof b, fmt, ap); va_end(ap); if (show(b)) ImGui::TextDisabled("%s", b); }
 void TextWrapped(const char* fmt, ...) { char b[1024]; va_list ap; va_start(ap, fmt); fmt_to(b, sizeof b, fmt, ap); va_end(ap); if (show(b)) ImGui::TextWrapped("%s", b); }
 void TextColored(const ImVec4& c, const char* fmt, ...) {
@@ -982,6 +989,24 @@ bool g_wel_prev = false, g_f10_prev = false;   // open edges (roll once per open
 bool g_wel_deeds = false, g_f10_deeds = false;
 bool g_deeds_unlocked = false;                 // secret codes "deeds" / "el marrow": rest of the session
 int g_quip = -1;                               // rotating welcome line, chosen once per launch
+int g_f10_clue = 0;                            // rotating F10 footer noir whisper, advanced on each F10 open
+int g_bc_verse = 0;                            // Blue Casket beatnik verse index
+int g_bw_revs = 0;                             // Bone Wagon Overdrive session rev counter
+bool g_embers_on = false;                      // Meche Golden Embers session toggle
+DWORD g_scythe_t0 = 0;                         // Scythe sharpen gleam timestamp
+char g_visited_rooms[256][16] = {{0}};         // fixed-size unique room tracker (no heap allocation)
+int g_visited_count = 0;
+
+void track_visited_room(const char* room) {
+    if (!room || !room[0] || room[0] == '-') return;
+    for (int i = 0; i < g_visited_count; i++) {
+        if (strcmp(g_visited_rooms[i], room) == 0) return;
+    }
+    if (g_visited_count < 256) {
+        snprintf(g_visited_rooms[g_visited_count], sizeof(g_visited_rooms[0]), "%s", room);
+        g_visited_count++;
+    }
+}
 
 // Secret code ids
 int secret_code() {
@@ -994,6 +1019,11 @@ int secret_code() {
     if (!strcmp(g_q, "1998")) return SEC_1998;
     if (!strcmp(g_q, "retrorbis") || !strcmp(g_q, "geekube")) return SEC_RETRORBIS;
     if (!strcmp(g_q, "playtime") || !strcmp(g_q, "/played")) return SEC_PLAYTIME;
+    if (!strcmp(g_q, "calavera")) return SEC_CALAVERA;
+    if (!strcmp(g_q, "bluecasket")) return SEC_BLUECASKET;
+    if (!strcmp(g_q, "bonewagon")) return SEC_BONEWAGON;
+    if (!strcmp(g_q, "meche") || !strcmp(g_q, "mercedes")) return SEC_MECHE;
+    if (!strcmp(g_q, "scythe")) return SEC_SCYTHE;
     return SEC_NONE;
 }
 
@@ -1292,6 +1322,30 @@ void sproutella_petals() {
     dl->PopClipRect();
 }
 
+// meche / mercedes: gentle golden Art Deco stardust/embers drifting across the F10 panel while enabled.
+void golden_embers() {
+    ImGuiWindow* win = ImGui::GetCurrentWindow();
+    ImDrawList* dl = win->DrawList;
+    ImVec2 a = win->Pos, sz = win->Size;
+    float t = (float)GetTickCount() / 1000.0f;
+    float u = ImGui::GetFontSize() / 13.5f;
+    dl->PushClipRect(ImVec2(a.x + 8.0f * u, a.y + win->TitleBarHeight), ImVec2(a.x + sz.x - 8.0f * u, a.y + sz.y - 8.0f * u), true);
+    for (int i = 0; i < 24; i++) {
+        float seed = (float)i * 19.3713f + 3.1f;
+        float fx = fmodf(fabsf(sinf(seed) * 29713.5453f), 1.0f);
+        float sp = 10.0f + 12.0f * fmodf(fabsf(cosf(seed) * 913.7f), 1.0f);
+        float y = sz.y - fmodf(fx * sz.y + t * sp, sz.y + 16.0f) + 8.0f;
+        float x = fx * sz.x + sinf(t * 0.65f + seed) * 10.0f * u;
+        float pulse = 0.55f + 0.45f * sinf(t * 2.4f + seed);
+        float r = (1.6f + (float)(i % 3) * 0.65f) * u;
+        int al = (int)((65.0f + 75.0f * pulse) * g_frame_alpha);
+        if (al > 200) al = 200;
+        ImU32 col = (i % 3 == 0) ? IM_COL32(255, 224, 128, al) : IM_COL32(236, 184, 72, al);
+        diamond(dl, ImVec2(a.x + x, a.y + y), r, col);
+    }
+    dl->PopClipRect();
+}
+
 int count_nul_list(const char* p, const char* end) {
     int n = 0;
     while (p < end && *p) { n++; p += strlen(p) + 1; }
@@ -1312,7 +1366,7 @@ void secret_card_begin() {
     ImGui::Indent(10.0f);
     ImGui::Spacing();
 }
-void secret_card_end() {
+void secret_card_end(ImU32 border_override = 0, bool scythe_gleam = false) {
     ImGui::Spacing();
     ImGui::Unindent(10.0f);
     ImGui::EndGroup();
@@ -1322,12 +1376,35 @@ void secret_card_end() {
     ImDrawList* dl = ImGui::GetWindowDrawList();
     dl->ChannelsSetCurrent(0);
     dl->AddRectFilled(mn, mx, col_a(g_pal.panel, 0.85f), 3.0f);
-    dl->AddRect(mn, mx, col_a(g_pal.line, 0.95f), 3.0f, 0, 1.5f);
-    dl->AddRect(ImVec2(mn.x + 3.0f, mn.y + 3.0f), ImVec2(mx.x - 3.0f, mx.y - 3.0f), col_a(g_pal.dim, 0.7f), 2.0f, 0, 1.0f);
+    ImU32 bcol = border_override ? border_override : col_a(g_pal.line, 0.95f);
+    dl->AddRect(mn, mx, bcol, 3.0f, 0, 1.5f);
+    dl->AddRect(ImVec2(mn.x + 3.0f, mn.y + 3.0f), ImVec2(mx.x - 3.0f, mx.y - 3.0f), border_override ? IM_COL32(72, 168, 255, 110) : col_a(g_pal.dim, 0.7f), 2.0f, 0, 1.0f);
     float r = 3.0f;
-    diamond(dl, ImVec2((mn.x + mx.x) * 0.5f, mn.y), r, col_a(g_pal.accent, 1.0f));
-    diamond(dl, ImVec2((mn.x + mx.x) * 0.5f, mx.y), r, col_a(g_pal.accent, 1.0f));
+    ImU32 dcol = border_override ? border_override : col_a(g_pal.accent, 1.0f);
+    diamond(dl, ImVec2((mn.x + mx.x) * 0.5f, mn.y), r, dcol);
+    diamond(dl, ImVec2((mn.x + mx.x) * 0.5f, mx.y), r, dcol);
     dl->ChannelsMerge();
+    if (scythe_gleam && g_scythe_t0 != 0) {
+        DWORD age = GetTickCount() - g_scythe_t0;
+        if (age < 650u) {
+            float p = (float)age / 650.0f;
+            float w = mx.x - mn.x, h = mx.y - mn.y;
+            float sx = mn.x - h * 0.5f + p * (w + h * 1.4f);
+            float bw = 22.0f;
+            int al = (int)(165.0f * sinf(p * 3.1415926f));
+            dl->PushClipRect(mn, mx, true);
+            ImVec2 q[4] = {
+                ImVec2(sx, mn.y),
+                ImVec2(sx + bw, mn.y),
+                ImVec2(sx + bw - h * 0.55f, mx.y),
+                ImVec2(sx - h * 0.55f, mx.y)
+            };
+            dl->AddQuadFilled(q[0], q[1], q[2], q[3], IM_COL32(228, 238, 250, al));
+            dl->PopClipRect();
+        } else {
+            g_scythe_t0 = 0;
+        }
+    }
     ImGui::Spacing();
 }
 void secret_title(const S::Tr& t) { text_centered(T(t), kGold, true, 1.18f); }
@@ -1464,9 +1541,66 @@ void secret_card(RetrOrbisOvl* s) {
         text_centered(buf, g_pal.text, false, 1.0f);
         break;
     }
+    case SEC_CALAVERA:
+        secret_title(S::SEC_CALAVERA_TITLE);
+        secret_wrapped(S::SEC_CALAVERA_NOTE);
+        ImGui::Spacing();
+        if (secret_button(s->noir_on ? S::SEC_CALAVERA_BUTTON_OFF : S::SEC_CALAVERA_BUTTON)) {
+            s->noir_on = s->noir_on ? 0 : 1;
+            osd_show(T(s->noir_on ? S::NOIR_OSD_ON : S::NOIR_OSD_OFF));
+        }
+        if (s->noir_on) text_centered(T(S::SEC_CALAVERA_ON), g_pal.accent, false, 1.0f);
+        break;
+    case SEC_BLUECASKET:
+        secret_title(S::SEC_BC_TITLE);
+        secret_wrapped(S::SEC_BC_NOTE);
+        ImGui::Spacing();
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextColored(ImVec4(0.56f, 0.80f, 1.00f, 1.0f), "\"%s\"", T(S::SEC_BC_VERSES[g_bc_verse % 5]));
+        ImGui::PopTextWrapPos();
+        ImGui::Spacing();
+        if (secret_button(S::SEC_BC_BUTTON)) g_bc_verse = (g_bc_verse + 1) % 5;
+        break;
+    case SEC_BONEWAGON:
+        secret_title(S::SEC_BW_TITLE);
+        secret_wrapped(S::SEC_BW_NOTE);
+        ImGui::Spacing();
+        snprintf(buf, sizeof buf, T(S::SEC_BW_REVS_FMT), g_bw_revs);
+        text_centered(buf, g_pal.accent, false, 1.0f);
+        ImGui::Spacing();
+        if (secret_button(S::SEC_BW_BUTTON)) {
+            g_bw_revs++;
+            __sync_lock_test_and_set(&g_dg_req, 1);
+            osd_show(T(S::SEC_BW_OSD));
+        }
+        break;
+    case SEC_MECHE:
+        secret_title(S::SEC_MECHE_TITLE);
+        secret_wrapped(S::SEC_MECHE_NOTE);
+        ImGui::Spacing();
+        if (secret_button(g_embers_on ? S::SEC_MECHE_BUTTON_OFF : S::SEC_MECHE_BUTTON)) g_embers_on = !g_embers_on;
+        if (g_embers_on) text_centered(T(S::SEC_MECHE_ON), g_pal.accent, false, 1.0f);
+        break;
+    case SEC_SCYTHE:
+        secret_title(S::SEC_SCYTHE_TITLE);
+        secret_wrapped(S::SEC_SCYTHE_NOTE);
+        ImGui::Spacing();
+        snprintf(buf, sizeof buf, T(S::SEC_SCYTHE_ROOMS_FMT), g_visited_count);
+        text_centered(buf, g_pal.accent, false, 1.0f);
+        snprintf(buf, sizeof buf, T(S::SEC_SCYTHE_CUR_FMT), s->room[0] ? s->room : "-");
+        text_centered(buf, g_pal.text, false, 1.0f);
+        ImGui::Spacing();
+        if (secret_button(S::SEC_SCYTHE_BUTTON)) g_scythe_t0 = GetTickCount();
+        break;
     default: break;
     }
-    secret_card_end();
+    if (code >= SEC_RUBACAVA && code <= SEC_SCYTHE) {
+        ImGui::Spacing();
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextDisabled("%s", T(S::SEC_CLUES[code - 1]));
+        ImGui::PopTextWrapPos();
+    }
+    secret_card_end(code == SEC_BLUECASKET ? IM_COL32(72, 168, 255, 235) : 0, code == SEC_SCYTHE);
 }
 
 
@@ -1679,7 +1813,9 @@ int retrorbis_ovl_frame(RetrOrbisOvl* s, RetrOrbisLogFn logfn) {
         if (wv && !g_wel_prev) g_wel_deeds = deeds_variant(mm, dd, egg_roll());
         g_wel_prev = wv;
         bool fv = g_visible;
+        track_visited_room(s->room);
         if (fv && !g_f10_prev) g_f10_deeds = deeds_variant(mm, dd, egg_roll());
+        if (fv && !g_f10_prev) { int next_clue = (int)(egg_roll() % 13u); if (next_clue == g_f10_clue) next_clue = (g_f10_clue + 1) % 13; g_f10_clue = next_clue; }
         g_f10_prev = fv;
         if (mm == 11 && dd == 2) { g_wel_deeds = true; g_f10_deeds = true; }
         if (g_quip < 0) g_quip = (int)((GetTickCount() / 7u + egg_roll()) % 8u);
@@ -1881,11 +2017,18 @@ int retrorbis_ovl_frame(RetrOrbisOvl* s, RetrOrbisLogFn logfn) {
             float nat_right = g_f10_nat_w - pad_r;                       // local x of the natural right content edge
             float cur_right = ImGui::GetCursorPosX() + av;               // local x of the current right content edge
             float edge = fminf(nat_right, cur_right);
-            float shift = edge - sw - ImGui::GetCursorPosX();
+            float shift = edge - (sw + fs * 1.15f) - ImGui::GetCursorPosX();
             if (shift > 0.0f) ImGui::SetCursorPosX(ImGui::GetCursorPosX() + shift);
             ImGui::SetNextItemWidth(sw);
         }
         ImGui::InputTextWithHint("##retrorbis_search", T(S::SEARCH_HINT), g_search, sizeof(g_search));
+        ImGui::SameLine(0.0f, fs * 0.35f);
+        ImGui::TextDisabled("?");
+        if (ImGui::IsItemHovered()) {
+            ImGui::BeginTooltip();
+            ImGui::TextUnformatted(T(S::SEARCH_CLUE_TIP));
+            ImGui::EndTooltip();
+        }
         // Row 2
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(T(S::QB_OPACITY));
@@ -1947,6 +2090,13 @@ int retrorbis_ovl_frame(RetrOrbisOvl* s, RetrOrbisLogFn logfn) {
                 if (F::Toggle(T(S::DEMAKE_TOGGLE), &dm)) {
                     s->demake_on = dm ? 1 : 0;
                     osd_show(T(s->demake_on ? S::DEMAKE_OSD_ON : S::DEMAKE_OSD_OFF));
+                }
+            }
+            if (s->noir_on) {
+                bool nr = s->noir_on != 0;
+                if (F::Toggle(T(S::NOIR_TOGGLE), &nr)) {
+                    s->noir_on = nr ? 1 : 0;
+                    osd_show(T(s->noir_on ? S::NOIR_OSD_ON : S::NOIR_OSD_OFF));
                 }
             }
             if (F::Button(T(S::PRESET_RESET))) { s->req_look = 1; s->preset_req = 4; }
@@ -2213,10 +2363,10 @@ int retrorbis_ovl_frame(RetrOrbisOvl* s, RetrOrbisLogFn logfn) {
         F::TextColored(kGold, "%s", T(S::GFX_SUB_HD));
         int rs = s->room_state; if (rs < 0 || rs > 7) rs = 0;
         F::Text(T(S::HD_ROOM_FMT), s->room[0] ? s->room : "-", T(S::HD_ROOM_STATES[rs]));
-        F::Text(T(S::HD_COUNTS_FMT), s->replaced, s->missing, s->frame);
-        if (s->hd_anim_patch) F::Text(T(S::HD_ANIM_FMT), s->anim_frames, s->hd_anim_patch - 1);
+        F::TextLive(T(S::HD_COUNTS_FMT), T(S::HD_COUNTS_FMT), s->replaced, s->missing, s->frame);
+        if (s->hd_anim_patch) F::TextLive(T(S::HD_ANIM_FMT), T(S::HD_ANIM_FMT), s->anim_frames, s->hd_anim_patch - 1);
         else F::TextDisabled("%s", T(S::HD_ANIM_OFF));
-        if (s->snm_on) F::Text(T(S::HD_SNM_FMT), s->snm_frames, s->snm_video[0] ? s->snm_video : "-");
+        if (s->snm_on) F::TextLive(T(S::HD_SNM_FMT), T(S::HD_SNM_FMT), s->snm_frames, s->snm_video[0] ? s->snm_video : "-");
         else F::TextDisabled("%s", T(S::HD_SNM_OFF));
         b = s->hd_images != 0; if (F::Toggle(T(S::HD_IMAGES), &b)) s->hd_images = b;
         b = s->hd_sampler_fix != 0; if (F::Toggle(T(S::HD_SAMPLER), &b)) s->hd_sampler_fix = b;
@@ -2422,7 +2572,12 @@ int retrorbis_ovl_frame(RetrOrbisOvl* s, RetrOrbisLogFn logfn) {
     // the result fades out ~2 s after the click (alpha from Rust)
     if (s->save_status == 1 && s->save_alpha > 0.0f) { ImGui::SameLine(); ImGui::TextColored(ImVec4(0.4f, 1, 0.4f, s->save_alpha), "%s", T(S::SAVED)); }
     if (s->save_status == 2 && s->save_alpha > 0.0f) { ImGui::SameLine(); ImGui::TextColored(ImVec4(1, 0.4f, 0.4f, s->save_alpha), "%s", T(S::SAVE_ERR)); }
+    ImGui::Spacing();
+    ImGui::PushTextWrapPos(0.0f);
+    ImGui::TextDisabled("%s", T(S::F10_CLUES[g_f10_clue % 13]));
+    ImGui::PopTextWrapPos();
     if (secret_code() == SEC_SPROUTELLA) sproutella_petals();
+    if (g_embers_on) golden_embers();
     deco_frame();
     ImGui::End();
     royale_style_pop(pst);

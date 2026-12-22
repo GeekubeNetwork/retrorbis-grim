@@ -341,6 +341,7 @@ extern "C" int retrorbis_fx_frame(const RetrOrbisFx* p, const RetrOrbisFxSrc* sr
     glUniform4f_(U(c, "u_crt"), p->crt_amount, p->crt_mask, p->crt_curve, (float)per);
     glUniform1f_(U(c, "u_degauss"), (m && p->crt) ? p->degauss : 0.0f);
     glUniform1f_(U(c, "u_demake"), p->demake);   // PS1 1998 Demake Mode 0..1
+    glUniform1f_(U(c, "u_noir"), p->noir);       // Calavera Silver Screen Noir Mode 0..1
     glUniform2f_(U(c, "u_rpx"), (float)rx, (float)ry);
     glUniform1f_(U(c, "u_ca"), p->ca_amount);
     glUniform2f_(U(c, "u_grain2"), p->grain_size, p->grain_mid);

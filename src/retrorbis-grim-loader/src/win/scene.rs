@@ -124,6 +124,7 @@ pub(super) fn fx_frame() {
     }
     let Some(mut p) = FX.lock().ok().and_then(|g| *g) else { return };
     p.demake = if DEMAKE_ON.load(Relaxed) { 1.0 } else { 0.0 };   // PS1 1998 Demake Mode (session only)
+    p.noir = if NOIR_ON.load(Relaxed) { 1.0 } else { 0.0 };       // Calavera Silver Screen Noir Mode (session only)
     // during a look dissolve the pass keeps running when it was on at the start (strengths fade to 0, off at t = 1)
     let now = tick_ms();
     let fade_from = FX_FADE.lock().ok().and_then(|g| g.running_from(now));

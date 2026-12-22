@@ -16,10 +16,11 @@ struct RetrOrbisFx {
     int look;   // Selected Look preset index (0 = Original), UI label only for F10.
     float degauss;   // Degauss 1 -> 0
     float demake;    // PS1 1998 Demake Mode 0..1
+    float noir;      // Calavera Silver Screen Noir Mode 0..1
 };
 struct RetrOrbisFxSrc { const char* vs; const char* bright; const char* blur; const char* composite; };
 typedef void (*RetrOrbisFxLogFn)(const char*);
 // 0 = ok; other = error (the caller turns the effects off for the session and does not retry).
 int retrorbis_fx_frame(const RetrOrbisFx* p, const RetrOrbisFxSrc* src, RetrOrbisFxLogFn logfn);
 }
-static_assert(sizeof(RetrOrbisFx) == 176, "RetrOrbisFx must be 176 bytes like FxParams in fx.rs");
+static_assert(sizeof(RetrOrbisFx) == 180, "RetrOrbisFx must be 180 bytes like FxParams in fx.rs");

@@ -1031,6 +1031,7 @@ pub(super) struct RetrOrbisOvl {
     playtime_total_sec: u32,
     playtime_launches: u32,
     demake_on: i32,
+    noir_on: i32,
     ui_hud_button: i32,
     movie_playing: i32,
     want_text_input: i32,
@@ -1099,6 +1100,8 @@ pub(super) static UI_OPACITY: AtomicU32 = AtomicU32::new(0x3F80_0000);
 pub(super) static UI_HUD_BUTTON: AtomicBool = AtomicBool::new(true);
 /// PS1 1998 Demake Mode active for this session (never saved to toml, never overwrites Look)
 pub(super) static DEMAKE_ON: AtomicBool = AtomicBool::new(false);
+/// Calavera Silver Screen Noir Mode active for this session (never saved to toml, never overwrites Look)
+pub(super) static NOIR_ON: AtomicBool = AtomicBool::new(false);
 pub(super) static HUD_ANIM: std::sync::Mutex<crate::overlay::HudAnim> = std::sync::Mutex::new(crate::overlay::HudAnim { active_t: 1.0, hover_t: 0.0 });
 pub(super) static HUD_LAST_US: AtomicU64 = AtomicU64::new(0);
 /// playtime tracker (RetrOrbis\grim\stats.toml)
@@ -1304,6 +1307,7 @@ pub(super) fn overlay_frame() {
         s.playtime_total_sec = pt_tot;
         s.playtime_launches = pt_launches;
         s.demake_on = DEMAKE_ON.load(Relaxed) as i32;
+        s.noir_on = NOIR_ON.load(Relaxed) as i32;
         s.ui_hud_button = UI_HUD_BUTTON.load(Relaxed) as i32;
         s.movie_playing = (FILM_ACTIVE.load(Relaxed) || MFX_ACTIVE.load(Relaxed)) as i32;
         let copy_key = |dst: &mut [u8; 16], raw: &str| {
@@ -1704,6 +1708,12 @@ pub(super) fn overlay_frame() {
             look_fade_begin(if dm { "PS1 1998 Demake On" } else { "PS1 1998 Demake Off" });
             DEMAKE_ON.store(dm, Relaxed);
             log(&format!("effects: PS1 1998 Demake Mode {} (session toggle, saved Look untouched)", if dm { "ON" } else { "OFF" }));
+        }
+        let nr = s.noir_on != 0;
+        if nr != NOIR_ON.load(Relaxed) {
+            look_fade_begin(if nr { "Calavera Noir On" } else { "Calavera Noir Off" });
+            NOIR_ON.store(nr, Relaxed);
+            log(&format!("effects: Calavera Silver Screen Noir Mode {} (session toggle, saved Look untouched)", if nr { "ON" } else { "OFF" }));
         }
         let hb = s.ui_hud_button != 0;
         if hb != UI_HUD_BUTTON.load(Relaxed) {

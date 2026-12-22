@@ -805,7 +805,7 @@ fn custom_look_entry() {
     for f in ["int ui_palette;", "float ui_opacity;", "int custom_active;", "char custom_last[64];"] {
         assert!(ovl.contains(f), "C++ RetrOrbisOvl lacks {}", f);
     }
-    assert!(win.contains("    req_debug_toggle: i32,\n    // palette, panel opacity, Custom look (same order as retrorbis_grim_ovl.cpp)\n    ui_palette: i32,\n    ui_opacity: f32,\n    custom_active: i32,\n    custom_last: [u8; 64],\n    // global Transition Speed (same order as retrorbis_grim_ovl.cpp)\n    look_fade_ms: i32,\n    // playtime tracker, 1998 PS1 Demake Mode, top-right pre-CRT HUD button (same order as retrorbis_grim_ovl.cpp)\n    playtime_session_sec: u32,\n    playtime_total_sec: u32,\n    playtime_launches: u32,\n    demake_on: i32,\n    ui_hud_button: i32,\n    movie_playing: i32,\n    want_text_input: i32,\n    // formatted display labels for the 9 user hotkeys (same order as retrorbis_grim_ovl.cpp)\n    key_overlay: [u8; 16],\n    key_degauss: [u8; 16],\n    key_crt: [u8; 16],\n    key_scene_all: [u8; 16],\n    key_scene: [u8; 16],\n    key_wide: [u8; 16],\n    key_ab: [u8; 16],\n    key_screenshot: [u8; 16],\n    key_master: [u8; 16],\n}"), "Rust RetrOrbisOvl tail");
+    assert!(win.contains("    req_debug_toggle: i32,\n    // palette, panel opacity, Custom look (same order as retrorbis_grim_ovl.cpp)\n    ui_palette: i32,\n    ui_opacity: f32,\n    custom_active: i32,\n    custom_last: [u8; 64],\n    // global Transition Speed (same order as retrorbis_grim_ovl.cpp)\n    look_fade_ms: i32,\n    // playtime tracker, 1998 PS1 Demake Mode, top-right pre-CRT HUD button (same order as retrorbis_grim_ovl.cpp)\n    playtime_session_sec: u32,\n    playtime_total_sec: u32,\n    playtime_launches: u32,\n    demake_on: i32,\n    noir_on: i32,\n    ui_hud_button: i32,\n    movie_playing: i32,\n    want_text_input: i32,\n    // formatted display labels for the 9 user hotkeys (same order as retrorbis_grim_ovl.cpp)\n    key_overlay: [u8; 16],\n    key_degauss: [u8; 16],\n    key_crt: [u8; 16],\n    key_scene_all: [u8; 16],\n    key_scene: [u8; 16],\n    key_wide: [u8; 16],\n    key_ab: [u8; 16],\n    key_screenshot: [u8; 16],\n    key_master: [u8; 16],\n}"), "Rust RetrOrbisOvl tail");
     assert!(ovl.contains("    int req_debug_toggle;\n    // palette, panel opacity, Custom look"), "C++ RetrOrbisOvl tail in the same order");
     println!("Custom look entry auto-selected on save/load, recalls the last used preset, built-in Looks leave it");
 }
@@ -815,7 +815,7 @@ fn toggles_sections_and_search() {
     let ovl = include_str!("../native/retrorbis_grim_ovl.cpp");
     assert!(!ovl.contains("Checkbox("), "no ImGui checkbox left in F10");
     let n = ovl.matches("F::Toggle(T(S::").count() + ovl.matches("if (toggle_raw(ml, &mb))").count();
-    assert_eq!(n, 55, "54 settings + the mod Master as iOS-style switches (+Demake, +HUD button)");
+    assert_eq!(n, 56, "55 settings + the mod Master as iOS-style switches (+Demake, +Noir, +HUD button)");
     assert!(ovl.contains("bool Toggle(const char* l, bool* v) { return show(l) && toggle_raw(l, v); }"), "switches stay searchable (F:: wrapper)");
     assert!(ovl.contains("ImGui::InvisibleButton(label") && ovl.contains("th * 0.5f + (tw - th) * t"), "clickable track + label, sliding knob");
     let cats: Vec<String> = ovl.match_indices("cat_begin(").map(|(i, _)| ovl[i + 10..].chars().take_while(|c| c.is_ascii_digit()).collect::<String>()).filter(|s| !s.is_empty()).collect();
@@ -1569,6 +1569,40 @@ fn language_width_demake_playtime_and_hud_button() {
     assert!(ovl.contains("s->movie_playing == 0"), "HUD button auto-hides during movies");
     assert!(ovl.contains("unsigned tex = logo_texture();") && ovl.contains("const char* tip = (s->key_overlay[0] && strcmp(s->key_overlay, \"Off\") != 0 && _stricmp(s->key_overlay, \"none\") != 0) ? s->key_overlay : \"RetrOrbis\";") && !ovl.contains("const char* tip = \"F10\";"), "HUD button renders real RetrOrbis logo texture with the active overlay key as hover tooltip");
     assert!(win.contains("FILM_ACTIVE.load(Relaxed) || MFX_ACTIVE.load(Relaxed)"), "movie_playing tracks all movies");
+
+    // 5. F10 Search flicker regression check (live frame counters + secret code category suppression)
+    assert!(ovl.contains("void TextLive(const char* match_label"), "F::TextLive matches static label instead of live counters");
+    assert!(ovl.contains("F::TextLive(T(S::HD_COUNTS_FMT), T(S::HD_COUNTS_FMT), s->replaced, s->missing, s->frame);"), "HD_COUNTS_FMT uses F::TextLive so s->frame never flickers numeric searches");
+    assert!(ovl.contains("if (secret_code() != SEC_NONE) { g_count_only = false; g_cat_all = false; return false; }"), "categories suppressed while an exact secret code is active");
+    assert!(ovl.contains("if (!g_searching || secret_code() != SEC_NONE) for (int i = 0; i < 16; i++) g_cat_hits_prev[i] = 0;"), "g_cat_hits_prev cleared on search end or secret code");
+
+    // 6. Welcome build date aligned to 2026-12-22
+    assert_eq!(crate::RELEASE_DATE, "2026-12-22");
+
+    // 7. 5 new Easter Eggs + Calavera Silver Screen Noir shader + F10 clues (1 + 2 + 3)
+    for (q, name) in [
+        ("calavera", "calavera"),
+        ("  CALAVERA ", "calavera"),
+        ("bluecasket", "bluecasket"),
+        ("bonewagon", "bonewagon"),
+        ("meche", "meche"),
+        ("mercedes", "meche"),
+        ("scythe", "scythe"),
+    ] {
+        assert_eq!(crate::config::secret_code_name(q), Some(name), "secret_code_name({})", q);
+    }
+    let mut fx_noir = crate::fx::FxParams::default();
+    fx_noir.master = 0;
+    fx_noir.noir = 1.0;
+    assert!(fx_noir.active(), "Calavera Noir keeps pass active even when master == 0");
+    assert!(crate::fx::FX_SRC_ALL().contains("u_noir"), "FX shader includes u_noir uniform");
+    let mid_n = crate::fx::FxParams::blend(&fx_off, &fx_noir, crate::fade::smoothstep(0.5));
+    assert!((mid_n.noir - 0.5).abs() < 1e-4, "noir blends via Transition Speed");
+    assert!(ovl.contains("F10_CLUES[g_f10_clue % 13]"), "rotating F10 footer noir whisper");
+    assert!(ovl.contains("SEARCH_CLUE_TIP"), "subtle ? tooltip next to Search");
+    assert!(ovl.contains("SEC_CLUES[code - 1]"), "cross-clues inside secret cards");
+    assert!(ovl.contains("void golden_embers()"), "Meche Golden Embers effect");
+    assert!(ovl.contains("void track_visited_room("), "Scythe unique room tracker");
 }
 
 

@@ -120,6 +120,7 @@ impl Blend for FxParams {
         }
         o.lut_sat = amt(x, a.lut_sat, y, b.lut_sat, 1.0, s);
         o.demake = lerp(a.demake, b.demake, s);
+        o.noir = lerp(a.noir, b.noir, s);
         o
     }
 }

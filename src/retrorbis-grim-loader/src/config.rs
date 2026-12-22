@@ -546,6 +546,11 @@ pub fn secret_code_name(query: &str) -> Option<&'static str> {
         "1998" => Some("1998"),
         "retrorbis" | "geekube" => Some("retrorbis"),
         "playtime" | "/played" => Some("playtime"),
+        "calavera" => Some("calavera"),
+        "bluecasket" => Some("bluecasket"),
+        "bonewagon" => Some("bonewagon"),
+        "meche" | "mercedes" => Some("meche"),
+        "scythe" => Some("scythe"),
         _ => None,
     }
 }

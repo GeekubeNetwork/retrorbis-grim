@@ -63,7 +63,7 @@ pub mod sound;
 
 pub const VERSION: &str = "1.0.0";
 /// release date shown in the welcome box (with the version)
-pub const RELEASE_DATE: &str = "2026-12-21";
+pub const RELEASE_DATE: &str = "2026-12-22";
 
 /// Known game executable versions: (md5, byte_size). Unknown executables are left unhooked.
 /// (except with `allow_unknown_exe = true`).

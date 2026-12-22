@@ -87,6 +87,8 @@ pub struct FxParams {
     pub degauss: f32,
     /// PS1 1998 Demake Mode blend weight 0..1 (written per frame by loader, blended via Transition Speed, never saved to toml)
     pub demake: f32,
+    /// Calavera Silver Screen Noir Mode blend weight 0..1 (written per frame by loader, blended via Transition Speed, never saved to toml)
+    pub noir: f32,
 }
 
 /// Preset of the grading for zone: name, lift, gamma, gain, saturation. Curves our (no file `.cube`).
@@ -464,6 +466,7 @@ impl Default for FxParams {
             look: 0,
             degauss: 0.0,
             demake: 0.0,
+            noir: 0.0,
         }
     }
 }
@@ -517,6 +520,7 @@ impl FxParams {
     /// True if the pass must run in this frame (needs the master switch and at least one effect on).
     pub fn active(&self) -> bool {
         self.demake > 0.001
+            || self.noir > 0.001
             || (self.master != 0
                 && (self.bloom != 0 || self.grade != 0 || self.sharpen != 0 || self.grain != 0 || self.vignette != 0 || self.crt != 0 || self.ca != 0 || self.lut != 0 || self.flare != 0))
     }
@@ -811,6 +815,7 @@ uniform vec3 u_lut_gain;
 uniform float u_lut_sat;
 uniform float u_flare;
 uniform float u_demake;    // PS1 1998 Demake Mode 0..1
+uniform float u_noir;      // Calavera Silver Screen Noir Mode 0..1
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 float hash12(vec2 p) {
     vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -920,6 +925,19 @@ void main() {
         float lg = dot(g, LUMA);
         c = clamp(mix(vec3(lg), g, u_lut_sat), 0.0, 1.0);
     }
+    if (u_noir > 0.001) {
+        // Calavera Silver Screen Noir: 1940s high-contrast silver-halide monochrome with warm shadow tint and fine film grain
+        float nl = dot(c, vec3(0.299, 0.587, 0.114));
+        float sc = clamp(smoothstep(0.05, 0.94, nl) * 0.72 + nl * 0.34, 0.0, 1.0);
+        sc = clamp((sc - 0.5) * 1.18 + 0.5, 0.0, 1.0);
+        vec3 tint = mix(vec3(0.95, 0.92, 0.87), vec3(1.03, 1.02, 0.99), sc);
+        vec3 nc = clamp(vec3(sc) * tint, 0.0, 1.0);
+        float fg = (hash12(floor(gl_FragCoord.xy * 0.5) + vec2(u_frame * 1.37, u_frame * 0.73)) - 0.5) * 0.055;
+        nc = clamp(nc + fg * smoothstep(0.0, 0.08, sc), 0.0, 1.0);
+        vec2 nd = ((uv - cc) / rs) * vec2(rs.x * u_size.x / max(rs.y * u_size.y, 1.0), 1.0);
+        nc *= 1.0 - 0.24 * smoothstep(0.55, 1.15, length(nd));
+        c = mix(c, nc, u_noir);
+    }
     if (u_on.w > 0.5 && u_vignette > 0.0) {
         vec2 d = ((uv - 0.5 * (u_rect.xy + u_rect.zw)) / rs) * vec2(rs.x * u_size.x / max(rs.y * u_size.y, 1.0), 1.0);
         float r = length(d) / 0.9;
@@ -969,7 +987,7 @@ mod tests {
     #[test]
     fn layout_matches_cpp() {
         // retrorbis_grim_fx.h: 7 int + 9 float + 1 unsigned = 68 byte + 6 int + 8 float + 10 float = 164 byte
-        assert_eq!(std::mem::size_of::<FxParams>(), 176);
+        assert_eq!(std::mem::size_of::<FxParams>(), 180);
         assert_eq!(std::mem::offset_of!(FxParams, frame), 64, "first 68 bytes keep ABI layout");
         assert_eq!(std::mem::offset_of!(FxParams, crt), 68);
         assert_eq!(std::mem::offset_of!(FxParams, crt_amount), 92);
