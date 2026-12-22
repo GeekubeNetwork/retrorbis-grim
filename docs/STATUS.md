@@ -9,8 +9,8 @@
 
 | Item | Value | Verification |
 | --- | --- | --- |
-| Release Mod Pack | `retrorbis-grim-v1.0.0.zip`, 2,640,300 bytes, SHA-256 `e8bd5a001db9681d512096a96914d29dae5fd80a504a3e01282e4e34e4026389` | `check_pack.py`: 39 PASS / 0 FAIL |
-| Release `glu32.dll` | 5,548,544 bytes, MD5 `308cdf9a9b11eaa07c872267712e0252` | PE i386 DLL, `VERSIONINFO` `1.0.0.0` / `1.0.0` |
+| Release Mod Pack | `retrorbis-grim-v1.0.0.zip`, 2,640,431 bytes, SHA-256 `f271ceed74bb27ec250e344a873a2125f8f20df7041dde89ff29fa73202d9c76`, MD5 `5f3ca2334fe603dd9fe30cd7e52552ec` | `check_pack.py`: 39 PASS / 0 FAIL |
+| Release `glu32.dll` | 5,549,056 bytes, MD5 `8992a7e1059d8be3d8f23d159888c778` | PE i386 DLL, `VERSIONINFO` `1.0.0.0` / `1.0.0` |
 | Release Unit Tests | 338 passed / 0 failed | `cargo test -p retrorbis-grim-loader` |
 | Debug Mod Pack | `retrorbis-grim-v1.0.0-debug.zip`, 2,749,193 bytes, MD5 `6e363bc51a919520cbffaa8d3a8ad239` | `check_pack.py`: 39 PASS / 0 FAIL |
 | Debug `glu32.dll` | 5,840,384 bytes, MD5 `aa70559ca505d36cece867e9de1c9996` | `dev-tools` build |

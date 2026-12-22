@@ -1,4 +1,12 @@
-# RetrOrbis for Grim Fandango
+<div align="center">
+  <img src="assets/retrorbis-logo.png" alt="RetrOrbis" width="360" />
+  <h1>RetrOrbis for Grim Fandango</h1>
+  <p>
+    <a href="https://github.com/GeekubeNetwork/retrorbis-grim/actions/workflows/build-release.yml"><img src="https://github.com/GeekubeNetwork/retrorbis-grim/actions/workflows/build-release.yml/badge.svg" alt="CI" /></a>
+    <a href="https://github.com/GeekubeNetwork/retrorbis-grim/releases/latest"><img src="https://img.shields.io/github/v/release/GeekubeNetwork/retrorbis-grim?style=flat-square" alt="Release" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License: MIT" /></a>
+  </p>
+</div>
 
 **Developer:** Geekube Network · **Website:** [retrorbis.com](https://retrorbis.com)  
 **Mod ID:** `retrorbis_grim`  
