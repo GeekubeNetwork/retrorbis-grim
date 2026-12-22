@@ -1,0 +1,173 @@
+# Project:   RetrOrbis for Grim Fandango
+# Mod ID:    retrorbis_grim
+# Developer: Geekube Network
+# License:   MIT (Copyright (c) 2026 Geekube Network, see LICENSE)
+
+name: Build and Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional tag (e.g. v1.0.0) to attest and upload to its GitHub Release'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') && github.event_name != 'workflow_dispatch' }}
+
+env:
+  LLVM_MINGW_VERSION: '20261215'
+  LLVM_MINGW_ARCHIVE: 'llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64.tar.xz'
+
+jobs:
+  build-and-release:
+    name: Build, Test, and Package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version and release mode
+        id: meta
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VER="${TAG#v}"
+            PUBLISH="true"
+          elif [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" && -n "${{ inputs.release_tag }}" ]]; then
+            TAG="${{ inputs.release_tag }}"
+            VER="${TAG#v}"
+            PUBLISH="true"
+          else
+            TAG=""
+            VER="1.0.0"
+            PUBLISH="false"
+          fi
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          echo "version=${VER}" >> "${GITHUB_OUTPUT}"
+          echo "publish=${PUBLISH}" >> "${GITHUB_OUTPUT}"
+          echo "Resolved version=${VER} tag=${TAG:-<none>} publish=${PUBLISH}"
+
+      - name: Install Rust toolchain (i686-pc-windows-gnu)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: i686-pc-windows-gnu
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src
+
+      - name: Cache llvm-mingw toolchain
+        id: llvm-mingw-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/llvm-mingw-${{ env.LLVM_MINGW_VERSION }}
+          key: llvm-mingw-${{ env.LLVM_MINGW_VERSION }}-ubuntu-x86_64
+
+      - name: Install llvm-mingw toolchain
+        if: steps.llvm-mingw-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://github.com/mstorsjo/llvm-mingw/releases/download/${LLVM_MINGW_VERSION}/${LLVM_MINGW_ARCHIVE}"
+          curl -fsSL "$URL" -o "/tmp/${LLVM_MINGW_ARCHIVE}"
+          mkdir -p "/tmp/llvm-mingw-${LLVM_MINGW_VERSION}"
+          tar -xJf "/tmp/${LLVM_MINGW_ARCHIVE}" --strip-components=1 -C "/tmp/llvm-mingw-${LLVM_MINGW_VERSION}"
+          rm -f "/tmp/${LLVM_MINGW_ARCHIVE}"
+
+      - name: Configure llvm-mingw environment
+        shell: bash
+        run: |
+          echo "LLVM_MINGW=/tmp/llvm-mingw-${LLVM_MINGW_VERSION}" >> "${GITHUB_ENV}"
+          echo "/tmp/llvm-mingw-${LLVM_MINGW_VERSION}/bin" >> "${GITHUB_PATH}"
+
+      - name: Build, test, package, and verify (Release + Debug)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! bash tools/check_grim.sh "${{ steps.meta.outputs.version }}"; then
+            echo "::error::check_grim.sh failed; dumping logs"
+            for f in tmp/build/*.log; do
+              echo "===== $f ====="
+              cat "$f"
+            done
+            exit 1
+          fi
+
+      - name: Compute checksums and job summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="${{ steps.meta.outputs.version }}"
+          ZIP="dist/retrorbis-grim-v${VER}.zip"
+          ZIP_SIZE=$(stat -c%s "$ZIP")
+          ZIP_SHA256=$(sha256sum "$ZIP" | awk '{print $1}')
+          ZIP_MD5=$(md5sum "$ZIP" | awk '{print $1}')
+          DLL_INFO=$(python3 - "$ZIP" "$VER" <<'PY'
+          import hashlib, sys, zipfile
+          zpath, ver = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(zpath) as z:
+              dll = z.read(f"retrorbis-grim-v{ver}/glu32.dll")
+          print(len(dll), hashlib.sha256(dll).hexdigest(), hashlib.md5(dll).hexdigest())
+          PY
+          )
+          read -r DLL_SIZE DLL_SHA256 DLL_MD5 <<< "$DLL_INFO"
+          echo "ZIP: ${ZIP} (${ZIP_SIZE} bytes)"
+          echo "  SHA-256: ${ZIP_SHA256}"
+          echo "  MD5:     ${ZIP_MD5}"
+          echo "DLL: retrorbis-grim-v${VER}/glu32.dll (${DLL_SIZE} bytes)"
+          echo "  SHA-256: ${DLL_SHA256}"
+          echo "  MD5:     ${DLL_MD5}"
+          {
+            echo "### RetrOrbis for Grim Fandango v${VER}"
+            echo ""
+            echo "| Artifact | Size (bytes) | SHA-256 | MD5 |"
+            echo "| --- | ---: | --- | --- |"
+            echo "| \`retrorbis-grim-v${VER}.zip\` | ${ZIP_SIZE} | \`${ZIP_SHA256}\` | \`${ZIP_MD5}\` |"
+            echo "| \`glu32.dll\` | ${DLL_SIZE} | \`${DLL_SHA256}\` | \`${DLL_MD5}\` |"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Upload release zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrorbis-grim-v${{ steps.meta.outputs.version }}
+          path: dist/retrorbis-grim-v${{ steps.meta.outputs.version }}.zip
+          if-no-files-found: error
+
+      - name: Attest build provenance
+        if: steps.meta.outputs.publish == 'true'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/retrorbis-grim-v${{ steps.meta.outputs.version }}.zip
+
+      - name: Upload release zip to GitHub Release
+        if: steps.meta.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.meta.outputs.tag }}"
+          VER="${{ steps.meta.outputs.version }}"
+          ZIP="dist/retrorbis-grim-v${VER}.zip"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" --title "RetrOrbis for Grim Fandango ${TAG}" --generate-notes
+          fi

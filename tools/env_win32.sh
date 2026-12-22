@@ -44,4 +44,9 @@ IMGOBJS="$IMGOBJS -C link-arg=$P/tmp/win32-stubs/retrorbis_grim_mf.o"
 # Windows VERSIONINFO resource (CompanyName, ProductName, FileDescription, version) embedded in glu32.dll
 i686-w64-mingw32-windres -O coff -i "$P/src/retrorbis-grim-loader/native/version.rc" -o "$P/tmp/win32-stubs/version.o" || return 1
 export CARGO_TARGET_I686_PC_WINDOWS_GNU_LINKER=i686-w64-mingw32-clang
-export CARGO_TARGET_I686_PC_WINDOWS_GNU_RUSTFLAGS="--remap-path-prefix=$P=/src --remap-path-prefix=$HOME=/build -C link-arg=-Wl,--kill-at -C link-arg=-L$P/tmp/win32-stubs -C link-arg=$LLVM_MINGW/lib/clang/23/lib/windows/libclang_rt.builtins-i386.a -C link-arg=$P/tmp/win32-stubs/eh_shim.o -C link-arg=-l:libunwind.a -C link-arg=$P/tmp/win32-stubs/glu32_forward.o -C link-arg=$P/src/retrorbis-grim-proxy/glu32.def $IMGOBJS -C link-arg=$P/tmp/win32-stubs/version.o"
+BUILTINS_LIB="$(find "${LLVM_MINGW}/lib/clang" -name libclang_rt.builtins-i386.a 2>/dev/null | head -n 1)"
+if [ -z "$BUILTINS_LIB" ]; then
+  echo "error: libclang_rt.builtins-i386.a not found under LLVM_MINGW=${LLVM_MINGW:-<unset>}" >&2
+  return 1
+fi
+export CARGO_TARGET_I686_PC_WINDOWS_GNU_RUSTFLAGS="--remap-path-prefix=$P=/src --remap-path-prefix=$HOME=/build -C link-arg=-Wl,--kill-at -C link-arg=-L$P/tmp/win32-stubs -C link-arg=$BUILTINS_LIB -C link-arg=$P/tmp/win32-stubs/eh_shim.o -C link-arg=-l:libunwind.a -C link-arg=$P/tmp/win32-stubs/glu32_forward.o -C link-arg=$P/src/retrorbis-grim-proxy/glu32.def $IMGOBJS -C link-arg=$P/tmp/win32-stubs/version.o"
