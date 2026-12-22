@@ -1,0 +1,41 @@
+# retrorbis-grim-loader Next-Gen configuration additions (merged over the earlier defaults).
+# Default Look: Remaster HD (balanced cinema feel) with modern-retro CRT ON (F5 toggle, F4 Degauss).
+fx = true
+fx_bloom = true
+fx_grade = true
+fx_sharpen = true
+fx_vignette = true
+fx_grain = true
+fx_crt = true
+fx_ca = true
+fx_lut = true
+fx_flare = true
+fx_bloom_strength = 0.220
+fx_bloom_threshold = 0.820
+fx_exposure = 0.000
+fx_contrast = 0.240
+fx_saturation = 1.060
+fx_warmth = 0.080
+fx_sharpen_amount = 0.300
+fx_vignette_amount = 0.240
+fx_grain_amount = 0.018
+fx_grain_size = 1.000
+fx_grain_mid = 0.600
+fx_crt_amount = 0.220
+fx_crt_mask = 0.280
+fx_crt_curve = 0.025
+fx_ca_amount = 0.150
+fx_lut_preset = neutro
+fx_lut_strength = 0.700
+fx_flare_amount = 0.300
+fx_look = remaster_hd
+# Atmospheric air haze (subtle room-tinted haze) and 3D anti-aliasing on characters/props + micro-grain.
+scene_air = true
+scene_air_strength = 1.00
+scene_aa = true
+scene_aa_strength = 1.00
+# VRR/OLED flicker prevention: vsync + high-precision frame pacer (0 = uncapped, 60, 120, etc.).
+vsync = true
+frame_cap = 120
+crt_key = F5
+degauss_key = F4

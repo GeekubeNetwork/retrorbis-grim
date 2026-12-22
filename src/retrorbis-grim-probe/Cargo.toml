@@ -1,0 +1,11 @@
+[package]
+name = "retrorbis-grim-probe"
+version = "0.10.1"
+edition = "2021"
+publish = false
+description = "Minimal no_std diagnostic probe (kernel32 only) for proxy DLL load verification."
+
+[lib]
+crate-type = ["cdylib"]
+
+[workspace]

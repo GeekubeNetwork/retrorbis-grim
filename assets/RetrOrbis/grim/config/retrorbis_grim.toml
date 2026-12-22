@@ -1,0 +1,235 @@
+# RetrOrbis for Grim Fandango (retrorbis_grim) - retrorbis-grim-loader reference configuration.
+# Developer: Geekube Network. Unofficial fan mod, not affiliated with the rights holders of Grim Fandango Remastered.
+# Put this file in RetrOrbis\grim\config\ as retrorbis_grim.toml (created automatically on first save). Keys can be in any order; unknown keys are logged and ignored.
+# F10 > "Save to TOML" writes the current values back into your own file, in place: your order and comments are kept.
+# Booleans: true / false. Keys: F1..F12, A..Z, 0..9, Numpad0..9/Add/Sub/Mul/Div, Ins, Del, Home, End, PgUp, PgDn, Pause, ScrollLock, Backspace, Tab, Space, Minus/Equal/BracketLeft/BracketRight/Backslash/Semicolon/Quote/Comma/Period/Slash/Backquote, or "none".
+# Optional keybind overrides can be placed in RetrOrbis\grim\config\keybinds.toml (not included in mod packs, so updates never overwrite your custom keys).
+
+# ============================================================ General
+# Master switch of the loader (false = the game runs untouched) and safety limits.
+enabled = true
+observe = true
+# Only the known GrimFandango.exe is patched; true also accepts unknown builds (not recommended).
+allow_unknown_exe = false
+# Mod Master on/off key (same as the switch at the top of F10): off = 100% original game.
+master_key = "F12"
+# GL tracing is required by HD depth, 16:9, Scene and sharpening. Keep it on.
+gl_trace = true
+# Log limits (lines).
+max_tex_log = 5000
+max_other_tex_log = 300
+cap_lines = 2500
+
+# ============================================================ Screen 16:9
+# Extended 16:9: widens the game image to 16:9 (game option 4:3 or native), skips the decorative side bars, remaps the mouse.
+wide = true
+# Key that turns the 16:9 view on and off at once.
+wide_key = "F9"
+# 16:9 on at startup (live switch: wide_key and F10).
+wide_q2 = true
+# Stretch balance: 0 = centre 1:1 and strongly stretched edges, 1 = uniform 1.33x stretch. Default 0.25.
+wide_balance = 0.250
+
+# ============================================================ Movies
+# Movie effects: Look and CRT on 4:3 movies (Degauss only on the Intro); 16:9 curve on movies.
+movie_fx = true
+movie_fx_wide = true
+# Which movies get the effects ("all" or a comma-separated list) and which never do.
+movie_fx_movies = "all"
+movie_fx_exclude = "credits.ogv, logos.ogv"
+# Movie debanding (removes steps in dark gradients) and CAS sharpening; strengths 0.5..2 and 0..2.
+movie_deband = true
+movie_deband_strength = 1.0
+movie_cas = true
+movie_cas_strength = 2.0
+# HD .snm movies (garage and lifts) decoded by Media Foundation; needs retrorbis_grim-snm.tsv and RetrOrbis\grim\assets\snm.
+snm_hd = true
+
+# ============================================================ CRT
+# One CRT for everything: crt_key and the F10 switch are the same switch (effects CRT + 16:9 CRT/glass).
+crt_key = F5
+wide_crt = true
+# Curvature k, vignette, scanlines, RGB mask, rounded corners.
+wide_crt_k = 0.100
+wide_crt_vignette = 0.140
+wide_crt_scan = 0.100
+wide_crt_mask = 0.000
+wide_crt_round = 0.020
+# CRT also on menus (ESC, main, inventory) and on the startup logos (Double Fine, LucasArts).
+wide_crt_menu = true
+wide_crt_intro = false
+# Glass: fills up to the monitor corners (peak reflection, edge shadow, veil, glass edge aberration).
+wide_glass = true
+wide_glass_reflect = 0.060
+wide_glass_shadow = 0.250
+wide_glass_glare = 0.030
+wide_glass_ca = 0.100
+wide_dither = true
+# Degauss key, sound and volume (0..1); f12_degauss = Degauss also in the F12 fade.
+degauss_key = F4
+degauss_sound = true
+degauss_volume = 0.6
+f12_degauss = false
+
+# ============================================================ Color
+# Post-process effects on top of the game's own light and FXAA. fx = false: no extra pass.
+fx = true
+fx_bloom = true
+fx_bloom_strength = 0.220
+fx_bloom_threshold = 0.820
+fx_grade = true
+fx_exposure = 0.000
+fx_contrast = 0.280
+fx_saturation = 1.060
+fx_warmth = 0.080
+fx_sharpen = true
+fx_sharpen_amount = 0.300
+fx_vignette = true
+fx_vignette_amount = 0.240
+# Effects only inside the 4:3 area (with 16:9 active the effects always cover everything).
+fx_area_43 = true
+# Film grain: amount, grain size in pixels (1..3), midtone curve (0..1).
+fx_grain = true
+fx_grain_amount = 0.069
+fx_grain_size = 1.500
+fx_grain_mid = 0.600
+# Effects CRT: beam scanlines (0..1) and slot RGB mask (0..1); the curvature now comes from wide_crt_k.
+fx_crt = true
+fx_crt_amount = 0.220
+fx_crt_mask = 0.280
+fx_crt_curve = 0.000
+# Radial chromatic aberration (0..1).
+fx_ca = true
+fx_ca_amount = 0.150
+# Zone grading: rooms listed in retrorbis_grim-zones.tsv change the grading by themselves; elsewhere the fallback preset is used.
+# Preset ids: neutro (neutral), caldo (warm), freddo (cool), noir, seppia (sepia), acquamarina (aquamarine); strength 0..1.
+fx_lut = true
+fx_lut_preset = neutro
+fx_lut_strength = 0.700
+# Soft lens flare from the bloom (0..1).
+fx_flare = true
+fx_flare_amount = 0.300
+# Look label: original (Original, all off) | remaster_hd (default) | cinema_noir | dia_de_los_muertos.
+# Picking a Look in F10 sets all the fx_* values above; here it is only the label. "original" is accepted too.
+fx_look = remaster_hd
+# Game sharpening (CAS) on the scene; text and UI untouched. Strength 0..2.
+game_cas = true
+game_cas_strength = 1.00
+
+# ============================================================ Scene
+# Scene effects in rooms listed in retrorbis_grim-scene.tsv. scene = false: no extra GL calls.
+# User presets also store the artistic Scene switches and strengths (not scene, scene_occl, scene_aa, scene_aa_strength).
+scene = true
+# Character reflections on floors and water; scene_key toggles them in game, scene_all_key toggles all Scene effects.
+scene_reflect = true
+scene_key = "F7"
+scene_all_key = "F6"
+# Strengths are multipliers of the table values: 0.00..2.00, 1.00 = table values, 0.00 = off.
+scene_reflect_strength = 1.00
+scene_reflect_blur = 1.00
+# Glow of the painted lamps, volumetric light rays, room light on the characters (probe).
+scene_glow = true
+scene_glow_strength = 1.00
+scene_rays = true
+scene_rays_strength = 1.00
+scene_probe = true
+scene_probe_strength = 1.00
+# Neon and bulb flicker (amplitude capped at 15%).
+scene_flicker = true
+scene_flicker_strength = 1.00
+# Occlusion: probe, glow and particles touch only the visible character pixels (background Z).
+scene_occl = true
+# Particles (dust, light mist, sparks, sparkles, snow) from the part lines of the table.
+scene_particles = true
+scene_particles_strength = 1.00
+# Next-Gen: rim light, contact shadows, selective HDR bloom, Manny's reflection, depth haze, caustics,
+# 35mm halation, adaptive vignette, window beams, anamorphic lens flare, living air, 3D anti-aliasing.
+scene_rim = true
+scene_rim_strength = 1.50
+scene_contact = true
+scene_contact_strength = 1.00
+scene_bloom = true
+scene_bloom_strength = 1.00
+scene_ssr = true
+scene_ssr_strength = 1.00
+scene_fog = true
+scene_fog_strength = 1.00
+scene_caustics = true
+scene_caustics_strength = 0.69
+scene_halation = true
+scene_halation_strength = 1.00
+scene_vignette = true
+scene_vignette_strength = 1.00
+scene_windows = true
+scene_windows_strength = 1.00
+scene_flare = true
+scene_flare_strength = 1.00
+scene_air = true
+scene_air_strength = 1.00
+scene_aa = true
+scene_aa_strength = 1.00
+
+# ============================================================ HD
+# HD backgrounds (PNG next to the game) and their filtering; the A/B key compares original and HD.
+hd_images = true
+hd_mipmaps = true
+hd_target_height = 0
+hd_shader_fix = true
+hd_sampler_fix = true
+ab_key = F11
+# HD doors and lifts (.bm animations); needs retrorbis_grim-anim.tsv, retrorbis_grim-anim-md5.tsv and RetrOrbis\grim\assets\anim.
+anim_hd = true
+# HD background depth guided by the HD image (edge threshold 0..1, default 0.012).
+hd_depth = true
+hd_depth_soglia = 0.012
+
+# ============================================================ Input
+# The game cursor follows the real pointer in the stretched areas.
+wide_cursor_fix = true
+# Playable side bars: clicks in the former bars reach the stretched scene (false = fallback to the scene edge).
+wide_click_edges = true
+
+# ============================================================ Interface
+# F10 panel: open/close key, text size (0.6..1.5), language (en or it).
+overlay = true
+overlay_key = F10
+ui_scale = 0.69
+ui_language = "en"
+# F10 and welcome palette: "calavera_royale" (Calavera Cafe Royale, default), "calavera_cafe" (Calavera Cafe) or "noir" (Noir & Gold).
+ui_palette = "calavera_royale"
+# F10 background opacity, 0.40..1.00 (1.00 = opaque). Text and frame stay sharp. Not stored in presets.
+ui_opacity = 1.00
+# Last user preset loaded or saved (recalled by the "Custom" Look entry); empty = none. Written by F10 at once.
+preset_last = ""
+# true = start with the "Custom" Look active (the preset_last values). Written by "Save to TOML".
+preset_custom = false
+# Transition Speed: dissolve time in ms for Look, Custom preset, Reset to Built-in, Defaults, CRT On/Off (F5, F10)
+# and MOD On/Off (F12, F10). 0 = Instant, 300 = Normal, 500 = Smooth (default), 1000 = Cinematic; other values 0..1000 work.
+look_fade_ms = 500
+# Top-right pre-CRT RetrOrbis HUD button to open/close F10 (auto-hides during movies).
+ui_hud_button = true
+# Welcome box at startup (stays until you close it). "Do Not Show Again" sets it to false.
+welcome_on_start = true
+# Screenshot key: full-resolution PNG of the final frame in RetrOrbis\grim\screenshots\.
+screenshot_key = "F8"
+# FPS limit (0 = unlimited) with vsync, and the FPS counter top right.
+vsync = true
+frame_cap = 120
+fps_counter = false
+
+# ============================================================ Debug
+# Diagnostics and test tools. Off in this reference file: turn them on only when asked for a log.
+# debug_tools: F10 > Debug with the movie test list. ui_debug_open: Debug category open (remembered).
+debug_tools = false
+ui_debug_open = false
+# teleport_probe: teleport and background tour test tools in F10 > Debug (DO NOT SAVE while using them).
+teleport_probe = false
+# Diagnostic log lines (diag, diag_wide, diag_scene), material-open log, movie md5 log, unknown movie frame dumps.
+diag = false
+diag_wide = false
+diag_scene = false
+log_materials = false
+snm_log_all = false
+snm_dump_unknown = false
+# Key of the one-frame diagnostic capture (GL calls in the log, no image); "none" = button in F10 > Debug only.
+capture_key = "none"

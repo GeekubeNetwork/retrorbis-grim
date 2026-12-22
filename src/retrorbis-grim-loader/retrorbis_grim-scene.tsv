@@ -1,0 +1,806 @@
+# retrorbis_grim-scene.tsv: per-room scene effects table (reflections, painted lamp halos, character light probes, particles, and foreground occluders).
+# Coordinates are normalized 4:3 (0..1, y from top). Unlisted rooms have no scene effects.
+# Surfaces (floor/water): contact = top edge for feet search; zmin..zmax = character R32F depth window; strength, blur, waves in 0..1; fade = reflection length; polygon = 3..8 x,y vertices.
+# Lamps: u, v = 4:3 center; radius = height fraction; r g b in 0..1; intensity in 0..0.95; flicker = none/glow/bulb/neon/dip, amp, hz.
+# Probes: v_torso = torso row (y from top) where background mip is sampled; strength = blend factor.
+# Particles: kind = dust/smoke/mist/glint/sparks/snow; n = quads (cap 2000/room, 8 emitters); size = half-size in px at 1440p; alpha in 0..1; layer = behind/front; lamp = trigger lamp for sparks; polygon = 3..6 vertices.
+# Occluders (occl): foreground painted object with separate Z layer; characters inside the polygon are treated as occluded (3..8 vertices).
+# none: reviewed room with no active effects for the listed categories (read and ignored by loader).
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+mo_0_ddtws	floor	0.66	0.50	0.72	0.525	0.25	0	0.12	0.24,0.70;0.40,0.66;0.54,0.74;0.55,0.755;0.50,0.79;0.44,0.82;0.34,0.815;0.26,0.78
+ha_2_intls	floor	0.58	0.30	0.55	0.27	0.70	0	0.10	0.00,0.60;0.42,0.58;0.62,0.70;0.85,0.86;0.97,0.95;0.97,1.00;0.00,1.00
+ga_0_elerv	water	0.58	0.35	0.55	0.45	0.35	0.30	0.14	0.36,0.62;0.48,0.58;1.00,0.58;1.00,1.00;0.05,1.00;0.15,0.88
+ha_0_elvos	floor	0.66	0.30	0.50	0.27	0.70	0	0.10	0.30,0.66;0.76,0.66;0.74,0.78;0.70,0.92;0.26,0.92;0.26,0.80
+room	lamp	name	u	v	radius	r	g	b	intensity	flicker	amp	hz
+mo_0_ddtws	lamp	soffitto	0.631	0.107	0.090	1.00	0.88	0.62	0.640	dip	0.40	0.8
+mo_0_ddtws	lamp	scrivania	0.640	0.455	0.055	1.00	0.86	0.58	0.240	none	0.00	0.0
+ha_2_intls	lamp	applique_sx	0.088	0.319	0.075	0.78	1.00	0.95	0.480	none	0.00	0.0
+ha_2_intls	lamp	applique_c	0.479	0.347	0.065	0.78	1.00	0.95	0.480	none	0.00	0.0
+ha_2_intls	lamp	applique_dx	0.674	0.247	0.080	0.78	1.00	0.95	0.512	none	0.00	0.0
+ha_2_intls	lamp	applique_2	0.151	0.388	0.040	0.78	1.00	0.95	0.352	none	0.00	0.0
+ha_2_intls	lamp	applique_f1	0.418	0.400	0.030	0.78	1.00	0.95	0.320	none	0.00	0.0
+ha_2_intls	lamp	applique_f2	0.366	0.430	0.025	0.78	1.00	0.95	0.288	none	0.00	0.0
+ha_2_intls	lamp	porta_luce	0.855	0.250	0.140	1.00	0.86	0.60	0.120	none	0.00	0.0
+ga_0_elerv	lamp	lampada_muro	0.277	0.258	0.090	1.00	0.96	0.82	0.512	dip	0.35	1.5
+ga_0_elerv	lamp	neon_soffitto	0.908	0.105	0.090	0.86	0.95	1.00	0.448	neon	0.15	8.0
+ga_0_elerv	lamp	spia_rossa	0.667	0.310	0.028	1.00	0.18	0.12	0.220	none	0.00	0.0
+ha_0_elvos	lamp	applique_sx	0.223	0.231	0.080	0.78	1.00	0.95	0.480	none	0.00	0.0
+ha_0_elvos	lamp	applique_c1	0.415	0.336	0.045	0.78	1.00	0.95	0.384	none	0.00	0.0
+ha_0_elvos	lamp	applique_c2	0.776	0.332	0.045	0.78	1.00	0.95	0.384	none	0.00	0.0
+ha_0_elvos	lamp	applique_dx	0.884	0.247	0.080	0.78	1.00	0.95	0.480	none	0.00	0.0
+room	probe	v_torso	strength
+mo_0_ddtws	probe	0.441	0.60
+ha_2_intls	probe	0.500	0.60
+ga_0_elerv	probe	0.664	0.60
+ha_0_elvos	probe	0.588	0.60
+room	part	name	kind	n	size	r	g	b	alpha	layer	lamp	polygon
+mo_0_ddtws	part	fascio_finestra	dust	140	4	0.78	0.88	1.00	0.35	behind	-	0.02,0.60;0.30,0.55;0.52,0.78;0.40,0.93;0.02,0.93
+mo_0_ddtws	part	granelli_plafoniera	dust	40	3	1.00	0.88	0.62	0.30	behind	-	0.58,0.14;0.68,0.14;0.78,0.48;0.48,0.48
+ha_2_intls	part	cono_applique_sx	dust	30	3	0.85	1.00	0.96	0.28	behind	-	0.05,0.33;0.13,0.33;0.17,0.55;0.02,0.55
+ha_2_intls	part	cono_applique_c	dust	20	3	0.85	1.00	0.96	0.28	behind	-	0.45,0.36;0.51,0.36;0.54,0.52;0.43,0.52
+ha_2_intls	part	cono_applique_dx	dust	30	3	0.85	1.00	0.96	0.28	behind	-	0.63,0.26;0.72,0.26;0.76,0.48;0.60,0.48
+ga_0_elerv	part	cono_neon	dust	110	4	0.88	0.95	1.00	0.32	behind	-	0.86,0.12;0.96,0.12;1.00,0.62;0.70,0.62
+ga_0_elerv	part	cono_lampada_muro	dust	50	3	1.00	0.96	0.82	0.30	behind	-	0.24,0.27;0.32,0.27;0.40,0.55;0.18,0.55
+ga_0_elerv	part	nebbiolina	mist	8	90	0.70	0.76	0.80	0.08	behind	-	0.35,0.62;1.00,0.55;1.00,0.92;0.30,0.95
+ga_0_elerv	part	scintille_neon	sparks	24	3	1.00	0.78	0.40	0.90	behind	neon_soffitto	0.89,0.10;0.93,0.10;0.94,0.14;0.88,0.14
+ha_0_elvos	part	vetri_rotti	glint	16	9	0.92	0.97	1.00	0.85	behind	-	0.50,0.92;0.78,0.92;0.78,0.98;0.50,0.98
+room	occl	name	polygon
+mo_0_ddtws	occl	tubo_primo_piano	0.000,0.744;0.188,0.744;0.252,0.815;0.428,0.887;0.484,0.852;0.777,0.998;0.778,1.000;0.002,1.000
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+ga_1_entha	floor	0.44	0.26	0.32	0.27	0.70	0	0.10	0.014,0.863;0.152,0.567;0.277,0.456;0.344,0.440;0.998,0.421;0.998,0.998;0.236,0.998;0.000,0.940
+ga_2_wshms	floor	0.59	0.25	0.30	0.27	0.70	0	0.10	0.000,0.852;0.106,0.592;0.114,0.585;0.263,0.571;0.998,0.579;0.998,0.748;0.311,0.998;0.000,0.998
+ga_4_ofcws	floor	0.75	0.30	0.55	0.27	0.70	0	0.10	0.000,0.804;0.006,0.802;0.470,0.729;0.730,0.758;0.758,0.777;0.842,0.835;0.769,0.998;0.000,0.998
+ga_7_ofcha	floor	0.61	0.30	0.55	0.27	0.70	0	0.10	0.000,0.921;0.170,0.679;0.517,0.592;0.730,0.623;0.972,0.829;0.839,0.963;0.403,0.998;0.000,0.998
+ha_5_mnycu	floor	0.79	0.52	0.63	0.27	0.70	0	0.10	0.066,0.829;0.228,0.771;0.392,0.767;0.559,0.815;0.998,0.971;0.998,0.992;0.911,0.998;0.000,0.998
+lo_0_tubws	floor	0.61	0.26	0.31	0.27	0.70	0	0.10	0.000,0.623;0.130,0.588;0.739,0.640;0.761,0.679;0.758,0.779;0.716,0.821;0.269,0.998;0.000,0.998
+lo_2_elews	floor	0.58	0.21	0.29	0.27	0.70	0	0.10	0.216,0.567;0.550,0.562;0.842,0.596;0.880,0.623;0.873,0.796;0.758,0.998;0.425,0.998;0.000,0.642
+room	lamp	name	u	v	radius	r	g	b	intensity	flicker	amp	hz
+co_0_winws	lamp	luce_cand3	0.115	0.135	0.035	1.00	1.00	0.82	0.405	none	0.00	0.0
+co_0_winws	lamp	luce_cand4	0.230	0.190	0.035	1.00	0.99	0.86	0.417	none	0.00	0.0
+ga_1_entha	lamp	luce_cand1	0.185	0.092	0.085	1.00	1.00	1.00	0.483	none	0.00	0.0
+ga_5_rckws	lamp	luce_cand2	0.558	0.040	0.086	1.00	1.00	1.00	0.512	none	0.00	0.0
+ha_1_revls	lamp	luce_cand2	0.730	0.325	0.055	0.80	1.00	0.95	0.400	none	0.00	0.0
+ha_1_revls	lamp	neon_cand3	0.195	0.327	0.045	0.31	1.00	0.96	0.382	neon	0.05	6.0
+ha_3_evaws	lamp	neon_cand1	0.645	0.178	0.055	0.28	0.99	1.00	0.350	neon	0.05	6.0
+ha_3_evaws	lamp	luce_cand3	0.275	0.365	0.055	1.00	0.92	0.75	0.400	none	0.00	0.0
+ha_5_mnycu	lamp	luce_cand1	0.075	0.095	0.075	0.63	1.00	0.87	0.317	none	0.00	0.0
+ha_5_mnycu	lamp	luce_cand3	0.350	0.225	0.055	0.85	1.00	0.86	0.286	none	0.00	0.0
+hq_0_bgbrd	lamp	luce_cand2	0.075	0.345	0.050	1.00	0.82	0.40	0.327	none	0.00	0.0
+hq_2_elews	lamp	luce_cand1	0.752	0.241	0.050	1.00	0.83	0.43	0.400	none	0.00	0.0
+hq_2_elews	lamp	luce_cand2	0.096	0.234	0.033	1.00	1.00	0.85	0.512	none	0.00	0.0
+hq_2_elews	lamp	luce_cand3	0.322	0.497	0.028	1.00	1.00	1.00	0.500	none	0.00	0.0
+lo_0_tubws	lamp	luce_cand2	0.941	0.307	0.060	1.00	1.00	0.79	0.511	none	0.00	0.0
+lo_1_pckws	lamp	luce_cand1	0.031	0.272	0.060	1.00	1.00	0.77	0.495	none	0.00	0.0
+mo_1_winws	lamp	scrivania	0.411	0.456	0.040	1.00	0.86	0.58	0.240	none	0.00	0.0
+mo_1_winws	lamp	soffitto	0.428	0.165	0.090	1.00	0.88	0.62	0.640	dip	0.40	0.8
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+al_0_allls	none	reviewed
+al_1_ropla	none	reviewed
+bd_0_beacu	none	reviewed
+bd_2_damha	none	reviewed
+bd_3_rckws	none	reviewed
+bv_0_gtefg	none	reviewed
+bv_1_gtews	none	reviewed
+co_2_comcu	none	reviewed
+fc_0_extws	none	reviewed
+gs_0_ofcha	none	reviewed
+lb_0_modws	none	reviewed
+lb_2_ortho	none	reviewed
+lb_3_ortho	none	reviewed
+le_0_alloh	none	reviewed
+le_1_rufla	none	reviewed
+le_2_ladws	none	reviewed
+lr_0_rstbg	none	reviewed
+mo_2_comin	none	reviewed
+mo_4_overhd	none	reviewed
+mo_5_mcecu	none	reviewed
+mo_6_mnycu	none	reviewed
+na_0_top	none	reviewed
+na_1_intha	none	reviewed
+na_2_intws	none	reviewed
+na_3_mancu	none	reviewed
+re_0_estla	none	reviewed
+re_1_front	none	reviewed
+re_2_lotws	none	reviewed
+re_4_velcu	none	reviewed
+re_5_mnycu	none	reviewed
+rf_0_nstoh	none	reviewed
+rf_1_rufha	none	reviewed
+rf_2_rufws	none	reviewed
+rp_0_rmpws	none	reviewed
+sg_1_sgnha	none	reviewed
+sg_3_spdws	none	reviewed
+sm_0_smpws	none	reviewed
+sp_0_webws	none	reviewed
+sp_1_entla	none	reviewed
+st_0_strws	none	reviewed
+tu_0_dorcu	none	reviewed
+tu_1_redcu	none	reviewed
+tu_3_tubws	none	reviewed
+tu_4_swicu	none	reviewed
+tu_6_swopn	none	reviewed
+mo_1_winws	floor	0.58	0.39	0.89	0.525	0.25	0	0.12	0.133,0.796;0.214,0.619;0.492,0.556;0.775,0.635;0.997,0.817;0.998,0.844;0.575,0.998;0.120,0.998
+lo_2_elews	lamp	lampadario_fondo	0.663	0.150	0.045	1.00	0.86	0.60	0.400	none	0.00	0.0
+room	probe	v_torso	strength
+co_0_winws	probe	0.459	0.60
+co_1_dskha	probe	0.391	0.60
+co_3_dskrv	probe	0.500	0.60
+do_0_cnrla	probe	0.554	0.60
+do_1_winws	probe	0.436	0.60
+do_2_dorws	probe	0.414	0.60
+fe_0_tntws	probe	0.337	0.60
+ga_1_entha	probe	0.552	0.60
+ga_2_wshms	probe	0.664	0.60
+ga_3_rckha	probe	0.500	0.60
+ga_4_ofcws	probe	0.500	0.60
+ga_5_rckws	probe	0.800	0.60
+ga_7_ofcha	probe	0.500	0.60
+ha_1_revls	probe	0.800	0.60
+ha_3_evaws	probe	0.660	0.60
+ha_4_evacu	probe	0.751	0.60
+ha_5_mnycu	probe	0.454	0.60
+hq_0_bgbrd	probe	0.415	0.60
+hq_2_elews	probe	0.544	0.60
+lo_0_tubws	probe	0.521	0.60
+lo_1_pckws	probe	0.500	0.60
+lo_2_elews	probe	0.485	0.60
+mo_1_winws	probe	0.575	0.60
+mo_3_cornr	probe	0.500	0.60
+ri_0_intws	probe	0.667	0.60
+tr_1_estha	probe	0.330	0.60
+tr_2_pmpws	probe	0.285	0.60
+tu_2_swiha	probe	0.340	0.60
+room	part	name	kind	n	size	r	g	b	alpha	layer	lamp	polygon
+co_0_winws	part	cono_luce_cand4	dust	30	3	1.00	0.99	0.86	0.28	behind	-	0.197,0.212;0.257,0.212;0.307,0.492;0.147,0.492
+ga_1_entha	part	cono_luce_cand1	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.13,0.11;0.25,0.11;0.33,0.39;0.06,0.39
+ga_5_rckws	part	cono_luce_cand2	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.51,0.06;0.61,0.06;0.68,0.34;0.44,0.34
+ha_1_revls	part	cono_luce_cand2	dust	30	3	1.00	0.81	0.49	0.28	behind	-	0.70,0.345;0.76,0.345;0.79,0.55;0.67,0.55
+ha_3_evaws	part	cono_neon_cand1	dust	30	3	0.28	0.99	1.00	0.28	behind	-	0.605,0.195;0.685,0.195;0.745,0.475;0.545,0.475
+ha_5_mnycu	part	cono_luce_cand1	dust	30	3	0.63	1.00	0.87	0.28	behind	-	0.01,0.11;0.15,0.11;0.25,0.39;0.00,0.39
+hq_0_bgbrd	part	cono_luce_cand2	dust	30	3	1.00	0.82	0.40	0.28	behind	-	0.05,0.37;0.11,0.37;0.20,0.60;0.07,0.60
+hq_2_elews	part	cono_luce_cand1	dust	30	3	1.00	0.83	0.43	0.28	behind	-	0.72,0.26;0.78,0.26;0.77,0.60;0.61,0.60
+lo_0_tubws	part	cono_luce_cand2	dust	30	3	1.00	1.00	0.79	0.28	behind	-	0.92,0.33;0.97,0.33;1.00,0.52;0.84,0.52
+lo_1_pckws	part	cono_luce_cand1	dust	30	3	1.00	1.00	0.77	0.28	behind	-	0.00,0.27;0.13,0.27;0.23,0.55;0.00,0.55
+lo_2_elews	part	cono_lampadario_fondo	dust	30	3	1.00	0.86	0.60	0.28	behind	-	0.638,0.140;0.698,0.140;0.748,0.420;0.588,0.420
+mo_1_winws	part	fascio_finestra	dust	120	4	0.78	0.88	1.00	0.35	behind	-	0.45,0.28;0.62,0.28;0.62,0.62;0.42,0.65;0.40,0.55
+mo_1_winws	part	fascio_finestra_dx	dust	110	4	0.78	0.88	1.00	0.35	behind	-	0.675,0.24;0.805,0.24;0.805,0.50;0.76,0.60;0.66,0.60;0.675,0.50
+mo_1_winws	part	granelli_plafoniera	dust	40	3	1.00	0.88	0.62	0.30	behind	-	0.383,0.18;0.473,0.18;0.548,0.50;0.308,0.50
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+os_0_stpha	none	reviewed
+pk_0_widha	none	reviewed
+co_3_dskrv	none	reviewed
+ga_3_rckha	none	reviewed
+ga_5_rckws	none	reviewed
+ha_1_revls	none	reviewed
+ha_3_evaws	none	reviewed
+ha_4_evacu	none	reviewed
+lo_1_pckws	none	reviewed
+mo_1_winws	none	reviewed
+mo_3_cornr	none	reviewed
+tr_2_pmpws	none	reviewed
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+co_1_dskha	none	reviewed
+ga_4_ofcws	none	reviewed
+ga_7_ofcha	none	reviewed
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+he_0_dorws	floor	0.76	0.21	0.59	0.27	0.70	0	0.10	0.083,0.883;0.312,0.750;0.378,0.738;0.670,0.810;0.923,0.935;0.634,0.998;0.070,0.998;0.056,0.981
+hk_0_cskws	floor	0.51	0.30	0.55	0.27	0.70	0	0.10	0.000,0.831;0.320,0.485;0.431,0.490;0.833,0.771;0.853,0.808;0.738,0.998;0.355,0.998;0.000,0.958
+ci_1_barws	floor	0.74	0.30	0.55	0.27	0.70	0	0.10	0.000,0.821;0.270,0.760;0.464,0.727;0.598,0.721;0.744,0.927;0.495,0.998;0.311,0.998;0.000,0.967
+mx_1_diarv	floor	0.73	0.30	0.55	0.27	0.70	0	0.10	0.000,0.887;0.097,0.731;0.312,0.710;0.591,0.723;0.636,0.729;0.662,0.740;0.925,0.998;0.000,0.998
+tb_1_strws	floor	0.31	0.21	0.27	0.27	0.70	0	0.10	0.000,0.706;0.091,0.483;0.773,0.292;0.809,0.290;0.811,0.292;0.998,0.777;0.998,0.998;0.000,0.998
+lm_1_velws	water	0.55	0.32	0.38	0.27	0.35	0.30	0.10	0.081,0.998;0.264,0.887;0.959,0.544;0.986,0.531;0.995,0.556;0.995,0.631;0.991,0.637;0.677,0.998
+pc_0_estws	water	0.54	0.30	0.55	0.27	0.35	0.30	0.10	0.128,0.744;0.556,0.519;0.625,0.519;0.998,0.558;0.998,0.869;0.972,0.910;0.917,0.944;0.695,0.967
+be_0_front	water	0.66	0.26	0.36	0.27	0.35	0.30	0.10	0.417,0.690;0.469,0.650;0.533,0.637;0.633,0.646;0.998,0.779;0.998,0.985;0.619,0.915;0.419,0.692
+bi_0_clbws	water	0.53	0.28	0.46	0.27	0.35	0.30	0.10	0.461,0.508;0.739,0.588;0.825,0.637;0.998,0.998;0.620,0.998;0.394,0.908;0.323,0.844;0.155,0.556
+bi_1_kitdr	water	0.77	0.34	0.42	0.27	0.35	0.30	0.10	0.000,0.979;0.180,0.850;0.391,0.775;0.584,0.752;0.955,0.800;0.797,0.921;0.713,0.969;0.027,0.998
+bp_0_extws	water	0.70	0.30	0.55	0.27	0.35	0.30	0.10	0.019,0.842;0.064,0.823;0.402,0.685;0.422,0.681;0.650,0.688;0.648,0.706;0.102,0.944;0.011,0.935
+cl_0_rubws	water	0.69	0.15	0.19	0.27	0.35	0.30	0.10	0.042,0.750;0.167,0.679;0.237,0.671;0.770,0.667;0.998,0.733;0.998,0.777;0.678,0.998;0.070,0.996
+ev_0_elvms	water	0.24	0.29	0.35	0.27	0.35	0.30	0.10	0.000,0.773;0.364,0.233;0.430,0.225;0.983,0.460;0.998,0.979;0.936,0.985;0.153,0.998;0.000,0.998
+ce_0_estla	water	0.36	0.24	0.29	0.27	0.35	0.30	0.10	0.053,0.848;0.128,0.717;0.467,0.358;0.625,0.338;0.808,0.629;0.811,0.744;0.772,0.967;0.400,0.973
+ce_2_front	water	0.61	0.30	0.55	0.27	0.35	0.30	0.10	0.139,0.840;0.684,0.596;0.783,0.594;0.953,0.702;0.998,0.988;0.934,0.998;0.395,0.998;0.148,0.846
+dd_0_estws	water	0.38	0.09	0.15	0.27	0.35	0.30	0.10	0.000,0.560;0.469,0.369;0.502,0.365;0.595,0.362;0.631,0.373;0.645,0.998;0.423,0.998;0.000,0.604
+pc_1_dorws	water	0.50	0.30	0.55	0.27	0.35	0.30	0.10	0.041,0.706;0.406,0.527;0.719,0.477;0.992,0.600;0.998,0.840;0.358,0.973;0.295,0.958;0.022,0.785
+sd_0_trkws	water	0.72	0.30	0.55	0.27	0.35	0.30	0.10	0.000,0.767;0.077,0.723;0.138,0.706;0.370,0.696;0.572,0.731;0.294,0.998;0.011,0.990;0.003,0.856
+tx_0_strws	water	0.40	0.30	0.55	0.27	0.35	0.30	0.10	0.048,0.869;0.545,0.379;0.562,0.379;0.961,0.792;0.938,0.812;0.831,0.869;0.402,0.917;0.070,0.900
+xb_0_docws	water	0.23	0.08	0.14	0.27	0.35	0.30	0.10	0.000,0.210;0.003,0.208;0.259,0.252;0.458,0.298;0.869,0.433;0.998,0.698;0.998,0.829;0.000,0.706
+cf_1_ofcha	floor	0.35	0.31	0.35	0.27	0.70	0	0.10	0.002,0.773;0.028,0.435;0.398,0.329;0.562,0.327;0.777,0.433;0.986,0.642;0.975,0.998;0.186,0.998
+ci_0_stpws	floor	0.40	0.25	0.31	0.27	0.70	0	0.10	0.156,0.858;0.172,0.831;0.522,0.400;0.623,0.377;0.656,0.394;0.942,0.904;0.234,0.958;0.202,0.954
+ci_2_widha	floor	0.73	0.21	0.25	0.27	0.70	0	0.10	0.119,0.998;0.128,0.973;0.358,0.756;0.620,0.710;0.631,0.710;0.725,0.785;0.756,0.823;0.777,0.998
+gt_0_estws	floor	0.51	0.30	0.55	0.27	0.70	0	0.10	0.219,0.781;0.287,0.544;0.339,0.485;0.370,0.487;0.891,0.950;0.831,0.996;0.567,0.908;0.439,0.865
+hb_0_blcsk	floor	0.33	0.30	0.55	0.27	0.70	0	0.10	0.000,0.919;0.181,0.431;0.567,0.310;0.592,0.312;0.927,0.433;0.956,0.456;0.545,0.685;0.002,0.985
+kh_0_estha	floor	0.53	0.30	0.55	0.27	0.70	0	0.10	0.203,0.650;0.247,0.519;0.400,0.508;0.797,0.800;0.931,0.906;0.945,0.946;0.144,0.963;0.141,0.952
+mg_0_morws	floor	0.48	0.26	0.30	0.27	0.70	0	0.10	0.005,0.708;0.156,0.588;0.544,0.460;0.956,0.640;0.998,0.698;0.998,0.915;0.961,0.998;0.041,0.998
+mx_0_ofcws	floor	0.62	0.20	0.25	0.27	0.70	0	0.10	0.220,0.692;0.430,0.615;0.664,0.596;0.728,0.598;0.856,0.654;0.602,0.998;0.255,0.998;0.203,0.710
+si_0_ladms	floor	0.68	0.43	0.78	0.27	0.70	0	0.10	0.222,0.998;0.317,0.883;0.534,0.675;0.588,0.660;0.698,0.671;0.998,0.771;0.998,0.798;0.844,0.998
+sl_1_diams	floor	0.67	0.61	0.68	0.27	0.70	0	0.10	0.000,0.910;0.097,0.665;0.156,0.646;0.298,0.656;0.998,0.840;0.998,0.998;0.859,0.998;0.000,0.990
+tb_0_fotws	floor	0.75	0.38	0.57	0.27	0.70	0	0.10	0.000,0.812;0.077,0.798;0.466,0.727;0.992,0.827;0.998,0.829;0.998,0.998;0.269,0.998;0.000,0.915
+room	lamp	name	u	v	radius	r	g	b	intensity	flicker	amp	hz
+bi_0_clbws	lamp	luce_c1	0.761	0.739	0.030	1.00	0.61	0.83	0.400	none	0.00	0.0
+bi_0_clbws	lamp	luce_c2	0.715	0.587	0.030	1.00	0.60	0.83	0.400	none	0.00	0.0
+bi_0_clbws	lamp	luce_c4	0.199	0.572	0.030	1.00	0.57	0.84	0.400	none	0.00	0.0
+bi_0_clbws	lamp	luce_c5	0.777	0.507	0.030	1.00	0.59	0.83	0.400	none	0.00	0.0
+bi_0_clbws	lamp	luce_c8	0.430	0.480	0.030	1.00	0.59	0.84	0.400	none	0.00	0.0
+bi_0_clbws	lamp	neon_blue_casket	0.785	0.335	0.080	0.24	0.33	1.00	0.450	neon	0.07	6.5
+bi_1_kitdr	lamp	luce_c1	0.102	0.233	0.041	1.00	1.00	0.79	0.400	none	0.00	0.0
+bi_1_kitdr	lamp	luce_c2	0.458	0.212	0.035	0.35	0.99	1.00	0.400	none	0.00	0.0
+bi_3_lolcu	lamp	luce_c1	0.555	0.185	0.065	1.00	0.99	0.69	0.400	none	0.00	0.0
+bi_3_lolcu	lamp	luce_c2	0.746	0.204	0.056	1.00	0.99	0.69	0.400	none	0.00	0.0
+bk_0_medha	lamp	luce_c2	0.161	0.153	0.047	1.00	1.00	0.99	0.400	none	0.00	0.0
+bp_0_extws	lamp	luce_c2	0.648	0.589	0.035	1.00	1.00	1.00	0.400	none	0.00	0.0
+cc_0_intws	lamp	luce_c3	0.279	0.286	0.030	1.00	0.95	0.52	0.400	none	0.00	0.0
+cc_0_intws	lamp	luce_c5	0.684	0.150	0.030	1.00	0.97	0.59	0.400	none	0.00	0.0
+ce_0_estla	lamp	luce_c3	0.349	0.179	0.030	0.96	0.96	1.00	0.400	none	0.00	0.0
+ce_0_estla	lamp	neon_cafe	0.464	0.271	0.040	0.33	0.45	1.00	0.450	neon	0.06	7.5
+ce_1_lotws	lamp	luce_c1	0.639	0.113	0.035	0.96	0.96	1.00	0.400	none	0.00	0.0
+ce_1_lotws	lamp	neon_c3	0.677	0.230	0.035	0.02	0.45	1.00	0.450	neon	0.06	7.0
+ce_1_lotws	lamp	neon_freccia	0.345	0.328	0.050	1.00	0.09	0.12	0.450	neon	0.08	8.0
+ce_2_front	lamp	neon_cafe	0.465	0.404	0.040	1.00	0.97	0.34	0.450	neon	0.06	7.0
+cf_0_dorws	lamp	luce_c3	0.634	0.210	0.030	1.00	0.99	0.95	0.400	none	0.00	0.0
+cf_1_ofcha	lamp	luce_c2	0.252	0.515	0.039	1.00	0.99	0.99	0.400	none	0.00	0.0
+ci_0_stpws	lamp	luce_c3	0.611	0.115	0.035	1.00	1.00	0.68	0.400	none	0.00	0.0
+ci_0_stpws	lamp	luce_c4	0.461	0.118	0.031	1.00	1.00	0.69	0.400	none	0.00	0.0
+ci_0_stpws	lamp	luce_c5	0.593	0.216	0.030	1.00	1.00	0.69	0.400	none	0.00	0.0
+ci_0_stpws	lamp	luce_c6	0.473	0.218	0.030	1.00	1.00	0.69	0.400	none	0.00	0.0
+ci_1_barws	lamp	luce_c1	0.519	0.223	0.031	1.00	1.00	0.74	0.400	none	0.00	0.0
+ci_1_barws	lamp	luce_c2	0.370	0.196	0.030	1.00	1.00	0.73	0.400	none	0.00	0.0
+ci_1_barws	lamp	luce_c4	0.248	0.220	0.030	1.00	1.00	0.73	0.400	none	0.00	0.0
+ci_1_barws	lamp	luce_c5	0.436	0.115	0.030	1.00	1.00	0.74	0.400	none	0.00	0.0
+ci_1_barws	lamp	luce_c7	0.445	0.184	0.030	1.00	1.00	0.73	0.400	none	0.00	0.0
+ci_2_widha	lamp	luce_c1	0.356	0.424	0.044	1.00	1.00	0.81	0.400	none	0.00	0.0
+ci_2_widha	lamp	luce_c3	0.415	0.364	0.030	1.00	1.00	0.81	0.400	none	0.00	0.0
+ci_2_widha	lamp	luce_c6	0.502	0.268	0.030	1.00	1.00	0.81	0.400	none	0.00	0.0
+ci_3_glotk	lamp	luce_c2	0.898	0.597	0.035	1.00	1.00	0.74	0.400	none	0.00	0.0
+cn_2_rulws	lamp	luce_c6	0.162	0.212	0.030	1.00	0.97	0.74	0.400	none	0.00	0.0
+cn_2_rulws	lamp	luce_c7	0.939	0.023	0.030	1.00	0.93	0.76	0.400	none	0.00	0.0
+cn_2_rulws	lamp	luce_c10	0.369	0.019	0.030	1.00	0.84	0.62	0.400	none	0.00	0.0
+ev_0_elvms	lamp	luce_c1	0.836	0.318	0.048	0.92	1.00	0.76	0.400	none	0.00	0.0
+gt_0_estws	lamp	luce_c4	0.314	0.703	0.030	0.98	1.00	0.99	0.400	none	0.00	0.0
+gt_0_estws	lamp	luce_c9	0.053	0.282	0.030	1.00	1.00	0.88	0.400	none	0.00	0.0
+gt_0_estws	lamp	luce_c7	0.698	0.023	0.030	0.98	1.00	0.94	0.400	none	0.00	0.0
+hb_0_blcsk	lamp	luce_c2	0.127	0.319	0.030	0.99	1.00	1.00	0.400	none	0.00	0.0
+hb_0_blcsk	lamp	luce_c5	0.198	0.280	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+hb_0_blcsk	lamp	luce_c7	0.389	0.235	0.030	0.99	1.00	0.99	0.400	none	0.00	0.0
+hb_0_blcsk	lamp	luce_c9	0.481	0.229	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+he_0_dorws	lamp	plafoniera	0.568	0.120	0.045	1.00	0.98	0.90	0.400	none	0.00	0.0
+he_0_dorws	lamp	applique_sx	0.392	0.343	0.035	1.00	0.90	0.70	0.400	none	0.00	0.0
+he_0_dorws	lamp	applique_dx	0.884	0.366	0.035	1.00	0.90	0.70	0.400	none	0.00	0.0
+hk_0_cskws	lamp	luce_c1	0.453	0.168	0.035	1.00	1.00	1.00	0.400	none	0.00	0.0
+hk_0_cskws	lamp	luce_c3	0.171	0.222	0.035	1.00	1.00	1.00	0.400	none	0.00	0.0
+hl_1_elews	lamp	luce_c4	0.817	0.791	0.030	1.00	0.90	0.62	0.400	none	0.00	0.0
+hl_1_elews	lamp	luce_c5	0.089	0.308	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+hl_1_elews	lamp	luce_c7	0.360	0.321	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+hl_1_elews	lamp	luce_c9	0.525	0.326	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+hl_2_glot	lamp	luce_c1	0.601	0.184	0.030	1.00	0.99	0.99	0.400	none	0.00	0.0
+kh_0_estha	lamp	luce_c2	0.659	0.042	0.035	1.00	0.74	0.53	0.400	none	0.00	0.0
+lx_0_dokla	lamp	luce_c1	0.612	0.320	0.046	1.00	0.99	0.99	0.400	none	0.00	0.0
+lx_3_oh	lamp	luce_c2	0.752	0.124	0.035	0.94	0.99	1.00	0.400	none	0.00	0.0
+mg_0_morws	lamp	luce_c1	0.617	0.184	0.036	1.00	1.00	0.98	0.400	none	0.00	0.0
+mg_0_morws	lamp	luce_c2	0.351	0.182	0.035	1.00	1.00	0.99	0.400	none	0.00	0.0
+mx_0_ofcws	lamp	luce_c10	0.348	0.158	0.030	1.00	1.00	0.91	0.400	none	0.00	0.0
+mx_1_diarv	lamp	luce_c10	0.822	0.185	0.030	0.99	1.00	0.89	0.400	none	0.00	0.0
+pc_0_estws	lamp	luce_c1	0.313	0.402	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+pc_1_dorws	lamp	luce_c1	0.587	0.395	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+pc_1_dorws	lamp	luce_c5	0.921	0.332	0.030	0.99	1.00	1.00	0.400	none	0.00	0.0
+pc_1_dorws	lamp	luce_c6	0.789	0.351	0.030	0.99	0.99	1.00	0.400	none	0.00	0.0
+pc_3_idfoto	lamp	luce_c1	0.517	0.124	0.035	1.00	1.00	1.00	0.400	none	0.00	0.0
+pc_5_idfoto	lamp	luce_c1	0.492	0.233	0.050	0.99	1.00	0.99	0.400	none	0.00	0.0
+pc_7_idfoto	lamp	luce_c1	0.674	0.544	0.040	1.00	1.00	0.97	0.400	none	0.00	0.0
+pc_9_idfoto	lamp	luce_c1	0.494	0.230	0.039	1.00	1.00	0.96	0.400	none	0.00	0.0
+sd_0_trkws	lamp	luce_c4	0.785	0.303	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+si_0_ladms	lamp	luce_c1	0.416	0.181	0.030	1.00	0.91	0.75	0.400	none	0.00	0.0
+si_0_ladms	lamp	luce_c2	0.121	0.221	0.030	1.00	0.91	0.74	0.400	none	0.00	0.0
+si_0_ladms	lamp	luce_c3	0.439	0.054	0.030	1.00	0.90	0.73	0.400	none	0.00	0.0
+si_0_ladms	lamp	luce_c4	0.403	0.254	0.030	1.00	0.89	0.73	0.400	none	0.00	0.0
+sl_1_diams	lamp	luce_c1	0.544	0.530	0.035	1.00	0.99	0.76	0.400	none	0.00	0.0
+sl_2_intws	lamp	luce_c3	0.255	0.096	0.035	1.00	1.00	0.77	0.400	none	0.00	0.0
+tb_0_fotws	lamp	luce_c1	0.706	0.334	0.035	0.92	1.00	0.70	0.400	none	0.00	0.0
+tb_0_fotws	lamp	luce_c8	0.735	0.326	0.035	0.92	1.00	0.70	0.400	none	0.00	0.0
+tb_1_strws	lamp	luce_c1	0.512	0.199	0.070	1.00	0.99	0.99	0.400	none	0.00	0.0
+tw_0_trkvw	lamp	luce_c2	0.906	0.668	0.039	0.85	0.91	1.00	0.400	none	0.00	0.0
+tw_0_trkvw	lamp	luce_c4	0.371	0.653	0.030	0.85	0.90	1.00	0.400	none	0.00	0.0
+tw_0_trkvw	lamp	luce_c5	0.632	0.662	0.030	0.85	0.90	1.00	0.400	none	0.00	0.0
+tx_0_strws	lamp	luce_c2	0.565	0.304	0.030	1.00	1.00	0.98	0.400	none	0.00	0.0
+wc_0_frkha	lamp	luce_c1	0.451	0.187	0.035	1.00	0.99	0.97	0.400	none	0.00	0.0
+xb_0_docws	lamp	luce_c1	0.420	0.238	0.051	0.90	1.00	0.92	0.400	none	0.00	0.0
+xb_3_newws	lamp	luce_c1	0.676	0.553	0.030	0.93	1.00	0.97	0.400	none	0.00	0.0
+xb_3_newws	lamp	luce_c2	0.118	0.724	0.030	0.95	1.00	0.94	0.400	none	0.00	0.0
+room	probe	v_torso	strength
+bi_0_clbws	probe	0.712	0.60
+bi_1_kitdr	probe	0.659	0.60
+bi_3_lolcu	probe	0.500	0.60
+bk_0_medha	probe	0.642	0.60
+bp_0_extws	probe	0.500	0.60
+cc_0_intws	probe	0.472	0.60
+ce_0_estla	probe	0.426	0.60
+ce_1_lotws	probe	0.500	0.60
+ce_2_front	probe	0.500	0.60
+cf_0_dorws	probe	0.509	0.60
+cf_1_ofcha	probe	0.250	0.60
+ci_0_stpws	probe	0.569	0.60
+ci_1_barws	probe	0.500	0.60
+ci_2_widha	probe	0.701	0.60
+ci_3_glotk	probe	0.400	0.60
+cn_2_rulws	probe	0.606	0.60
+ev_0_elvms	probe	0.548	0.60
+gt_0_estws	probe	0.500	0.60
+hb_0_blcsk	probe	0.500	0.60
+he_0_dorws	probe	0.591	0.60
+hk_0_cskws	probe	0.500	0.60
+hl_1_elews	probe	0.615	0.60
+hl_2_glot	probe	0.659	0.60
+kh_0_estha	probe	0.500	0.60
+lx_0_dokla	probe	0.500	0.60
+lx_3_oh	probe	0.500	0.60
+mg_0_morws	probe	0.307	0.60
+mx_0_ofcws	probe	0.491	0.60
+mx_1_diarv	probe	0.500	0.60
+pc_0_estws	probe	0.500	0.60
+pc_1_dorws	probe	0.500	0.60
+pc_3_idfoto	probe	0.500	0.60
+pc_5_idfoto	probe	0.500	0.60
+pc_7_idfoto	probe	0.500	0.60
+pc_9_idfoto	probe	0.500	0.60
+sd_0_trkws	probe	0.500	0.60
+si_0_ladms	probe	0.400	0.60
+sl_1_diams	probe	0.579	0.60
+sl_2_intws	probe	0.400	0.60
+tb_0_fotws	probe	0.850	0.60
+tb_1_strws	probe	0.761	0.60
+tw_0_trkvw	probe	0.850	0.60
+tx_0_strws	probe	0.500	0.60
+wc_0_frkha	probe	0.617	0.60
+xb_0_docws	probe	0.252	0.60
+xb_3_newws	probe	0.827	0.60
+room	part	name	kind	n	size	r	g	b	alpha	layer	lamp	polygon
+be_0_front	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+bi_3_lolcu	part	cono_luce_c1	dust	30	3	1.00	0.99	0.69	0.28	behind	-	0.525,0.217;0.585,0.217;0.635,0.498;0.475,0.498
+bp_0_extws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+cc_0_intws	part	cono_luce_c5	dust	30	3	1.00	0.97	0.59	0.28	behind	-	0.654,0.165;0.714,0.165;0.764,0.445;0.604,0.445
+ce_0_estla	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+ce_2_front	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+cf_0_dorws	part	cono_luce_c3	dust	30	3	1.00	0.99	0.95	0.28	behind	-	0.604,0.225;0.664,0.225;0.714,0.505;0.554,0.505
+ci_1_barws	part	cono_luce_c1	dust	30	3	1.00	1.00	0.74	0.28	behind	-	0.489,0.238;0.549,0.238;0.599,0.518;0.439,0.518
+cl_0_rubws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+cn_2_rulws	part	cono_luce_c10	dust	30	3	1.00	0.84	0.62	0.28	behind	-	0.339,0.034;0.399,0.034;0.449,0.314;0.289,0.314
+dd_0_estws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+ev_0_elvms	part	cono_luce_c1	dust	30	3	0.92	1.00	0.76	0.28	behind	-	0.806,0.342;0.866,0.342;0.916,0.622;0.756,0.622
+gt_0_estws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+he_0_dorws	part	cono_plafoniera	dust	30	3	1.00	0.98	0.90	0.28	behind	-	0.538,0.142;0.598,0.142;0.648,0.422;0.488,0.422
+hk_0_cskws	part	cono_luce_c1	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.423,0.185;0.483,0.185;0.533,0.466;0.373,0.466
+hl_1_elews	part	cono_luce_c7	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.330,0.336;0.390,0.336;0.440,0.616;0.280,0.616
+lm_1_velws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+lx_0_dokla	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+mg_0_morws	part	cono_luce_c1	dust	30	3	1.00	1.00	0.98	0.28	behind	-	0.587,0.202;0.647,0.202;0.697,0.482;0.537,0.482
+mg_0_morws	part	cono_luce_c2	dust	30	3	1.00	1.00	0.99	0.28	behind	-	0.321,0.200;0.381,0.200;0.431,0.480;0.271,0.480
+mx_1_diarv	part	cono_luce_c10	dust	30	3	0.99	1.00	0.89	0.28	behind	-	0.792,0.200;0.852,0.200;0.902,0.480;0.742,0.480
+pc_0_estws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+pc_1_dorws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+sd_0_trkws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+si_0_ladms	part	cono_luce_c1	dust	30	3	1.00	0.91	0.75	0.28	behind	-	0.386,0.196;0.446,0.196;0.496,0.476;0.336,0.476
+sl_2_intws	part	cono_luce_c3	dust	30	3	1.00	1.00	0.77	0.28	behind	-	0.225,0.114;0.285,0.114;0.335,0.394;0.175,0.394
+tb_0_fotws	part	cono_luce_c1	dust	30	3	0.92	1.00	0.70	0.28	behind	-	0.676,0.352;0.736,0.352;0.786,0.632;0.626,0.632
+tb_1_strws	part	cono_luce_c1	dust	30	3	1.00	0.99	0.99	0.28	behind	-	0.482,0.234;0.542,0.234;0.592,0.514;0.432,0.514
+tw_0_trkvw	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+wc_0_frkha	part	cono_luce_c1	dust	30	3	1.00	0.99	0.97	0.28	behind	-	0.421,0.205;0.481,0.205;0.531,0.485;0.371,0.485
+xb_0_docws	part	cono_luce_c1	dust	30	3	0.90	1.00	0.92	0.28	behind	-	0.390,0.264;0.450,0.264;0.500,0.544;0.340,0.544
+xb_0_docws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+xb_3_newws	part	nebbiolina_porto	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+bb_0_bmpla	none	reviewed
+bb_1_bmpla_oh	none	reviewed
+bi_0_clbws	none	reviewed
+bi_1_kitdr	none	reviewed
+bi_3_lolcu	none	reviewed
+bi_4_olvcu	none	reviewed
+bw_0_bldws	none	reviewed
+cb_1_intha	none	reviewed
+ce_1_lotws	none	reviewed
+cf_0_dorws	none	reviewed
+cf_3_pnlcu	none	reviewed
+ci_0_stpws	none	reviewed
+ci_3_glotk	none	reviewed
+cl_2_scope	none	reviewed
+cn_1_cchms	none	reviewed
+dd_1_barla	none	reviewed
+de_0_frkha	none	reviewed
+dh_0_room	none	reviewed
+dh_1_safws	none	reviewed
+gt_1_extst	none	reviewed
+hh_0_estla	none	reviewed
+hh_2_gtc	none	reviewed
+hh_3_gtc	none	reviewed
+hh_4_gtc	none	reviewed
+hh_5_gtc	none	reviewed
+hl_0_dorrv	none	reviewed
+hl_4_nikcu	none	reviewed
+hp_0_intha	none	reviewed
+hp_1_hpopn	none	reviewed
+kh_1_sansp	none	reviewed
+ks_0_intws	none	reviewed
+lm_2_gngms	none	reviewed
+lm_2_nolim	none	reviewed
+lx_2_extoh	none	reviewed
+lx_3_oh	none	reviewed
+mg_1_tblms	none	reviewed
+mx_0_ofcws	none	reviewed
+mx_2_maxcu	none	reviewed
+pc_3_idfoto	none	reviewed
+pc_4_idfoto	none	reviewed
+pc_5_idfoto	none	reviewed
+pc_6_idfoto	none	reviewed
+pc_7_idfoto	none	reviewed
+pc_8_idfoto	none	reviewed
+pc_9_idfoto	none	reviewed
+pi_0_jalws	none	reviewed
+se_0_estws	none	reviewed
+si_1_frgms	none	reviewed
+sl_0_intha	none	reviewed
+sl_1_diams	none	reviewed
+sl_2_intws	none	reviewed
+sl_3_winha	none	reviewed
+tp_bg	none	reviewed
+ts_0_crdws	none	reviewed
+xb_2_newcu	none	reviewed
+xb_3_newws	none	reviewed
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+ar_0_mecla	floor	0.89	0.44	0.58	0.27	0.70	0	0.10	0.000,0.929;0.339,0.875;0.447,0.869;0.586,0.873;0.714,0.883;0.700,0.892;0.297,0.998;0.000,0.998
+ar_2_newws	floor	0.69	0.57	0.64	0.27	0.70	0	0.10	0.164,0.671;0.659,0.754;0.995,0.931;0.998,0.933;0.998,0.998;0.702,0.998;0.256,0.792;0.153,0.679
+dr_0_winws	floor	0.71	0.20	0.27	0.27	0.70	0	0.10	0.053,0.723;0.403,0.694;0.606,0.694;0.978,0.731;0.975,0.808;0.622,0.998;0.375,0.998;0.025,0.804
+dr_1_dorrv	floor	0.49	0.35	0.59	0.27	0.70	0	0.10	0.000,0.646;0.181,0.571;0.470,0.471;0.512,0.471;0.812,0.575;0.998,0.654;0.998,0.998;0.000,0.998
+ei_1_intha	floor	0.52	0.23	0.35	0.27	0.70	0	0.10	0.142,0.575;0.183,0.525;0.245,0.498;0.466,0.517;0.523,0.529;0.842,0.746;0.841,0.846;0.297,0.688
+il_1_hitla	floor	0.36	0.30	0.55	0.27	0.70	0	0.10	0.022,0.988;0.102,0.394;0.861,0.335;0.998,0.342;0.998,0.998;0.037,0.998;0.022,0.990
+ps_0_widha	water	0.24	0.30	0.55	0.20	0.50	0.40	0.10	0.023,0.302;0.105,0.235;0.330,0.223;0.828,0.738;0.584,0.927;0.434,0.998;0.058,0.998;0.022,0.596
+ps_1_barfg	water	0.60	0.23	0.28	0.20	0.50	0.40	0.10	0.036,0.910;0.102,0.702;0.106,0.690;0.250,0.577;0.998,0.827;0.998,0.998;0.481,0.998;0.036,0.912
+ps_4_intro	water	0.20	0.30	0.55	0.20	0.50	0.40	0.10	0.000,0.240;0.014,0.231;0.994,0.179;0.998,0.179;0.998,0.567;0.533,0.998;0.512,0.998;0.000,0.342
+su_0_chews	water	0.64	0.19	0.23	0.20	0.50	0.40	0.10	0.000,0.735;0.005,0.733;0.672,0.621;0.998,0.621;0.998,0.981;0.917,0.981;0.134,0.971;0.000,0.969
+vd_1_safex	floor	0.51	0.26	0.32	0.27	0.70	0	0.10	0.225,0.698;0.289,0.490;0.322,0.487;0.630,0.727;0.659,0.783;0.728,0.977;0.634,0.988;0.230,0.783
+vi_1_intla	floor	0.65	0.31	0.52	0.27	0.70	0	0.10	0.067,0.967;0.147,0.644;0.225,0.629;0.592,0.656;0.844,0.725;0.902,0.808;0.911,0.958;0.081,0.990
+vo_1_intha	floor	0.68	0.30	0.55	0.27	0.70	0	0.10	0.000,0.804;0.100,0.715;0.345,0.667;0.478,0.658;0.850,0.683;0.944,0.744;0.998,0.998;0.000,0.998
+vo_2_amrms	floor	0.82	0.33	0.49	0.27	0.70	0	0.10	0.002,0.948;0.305,0.815;0.364,0.798;0.561,0.817;0.664,0.833;0.878,0.908;0.998,0.998;0.000,0.998
+room	lamp	name	u	v	radius	r	g	b	intensity	flicker	amp	hz
+ac_0_cnvws	lamp	luce_c1	0.140	0.446	0.030	0.83	1.00	1.00	0.400	none	0.00	0.0
+ac_0_cnvws	lamp	luce_c2	0.803	0.102	0.030	0.73	0.99	1.00	0.400	none	0.00	0.0
+ac_0_cnvws	lamp	luce_c3	0.756	0.105	0.030	0.78	1.00	1.00	0.400	none	0.00	0.0
+ac_0_cnvws	lamp	luce_c4	0.706	0.106	0.030	0.79	1.00	0.99	0.400	none	0.00	0.0
+ac_0_cnvws	lamp	luce_c5	0.127	0.316	0.030	0.82	1.00	0.99	0.400	none	0.00	0.0
+ac_0_cnvws	lamp	luce_c6	0.397	0.387	0.030	0.80	1.00	0.98	0.400	none	0.00	0.0
+ac_0_cnvws	lamp	luce_c7	0.307	0.288	0.030	0.84	0.99	1.00	0.400	none	0.00	0.0
+cv_0_crnla	lamp	luce_c4	0.605	0.551	0.030	1.00	0.94	0.87	0.400	none	0.00	0.0
+cv_0_crnla	lamp	luce_c5	0.395	0.551	0.030	1.00	0.98	0.92	0.400	none	0.00	0.0
+cy_0_surla	lamp	luce_c1	0.412	0.532	0.030	0.75	1.00	0.92	0.400	none	0.00	0.0
+cy_0_surla	lamp	luce_c2	0.540	0.728	0.030	0.81	1.00	0.90	0.400	none	0.00	0.0
+cy_0_surla	lamp	luce_c3	0.385	0.526	0.030	0.74	1.00	0.90	0.400	none	0.00	0.0
+cy_0_surla	lamp	luce_c4	0.791	0.697	0.030	0.86	1.00	0.91	0.400	none	0.00	0.0
+cy_0_surla	lamp	luce_c5	0.367	0.522	0.030	0.76	1.00	0.91	0.400	none	0.00	0.0
+cy_0_surla	lamp	luce_c6	0.489	0.523	0.030	0.84	1.00	0.93	0.400	none	0.00	0.0
+cy_0_surla	lamp	luce_c7	0.441	0.671	0.030	0.83	1.00	0.95	0.400	none	0.00	0.0
+cy_0_surla	lamp	luce_c9	0.619	0.655	0.030	0.88	1.00	0.92	0.400	none	0.00	0.0
+ea_0_widha	lamp	luce_c1	0.208	0.440	0.030	0.95	1.00	1.00	0.400	none	0.00	0.0
+ea_0_widha	lamp	luce_c2	0.685	0.439	0.030	0.92	1.00	0.99	0.400	none	0.00	0.0
+ea_0_widha	lamp	luce_c3	0.182	0.763	0.030	0.92	0.99	1.00	0.400	none	0.00	0.0
+ea_0_widha	lamp	luce_c4	0.307	0.665	0.030	0.88	1.00	0.99	0.400	none	0.00	0.0
+ea_0_widha	lamp	luce_c5	0.353	0.578	0.030	0.90	1.00	0.99	0.400	none	0.00	0.0
+ei_1_intha	lamp	luce_c2	0.262	0.222	0.030	1.00	0.95	0.86	0.400	none	0.00	0.0
+fo_0_berws	lamp	luce_c1	0.794	0.229	0.030	1.00	1.00	0.85	0.400	none	0.00	0.0
+mn_0_noche	lamp	luce_c1	0.130	0.793	0.044	0.99	1.00	0.99	0.400	none	0.00	0.0
+mn_0_noche	lamp	luce_c6	0.162	0.499	0.030	0.94	0.97	1.00	0.400	none	0.00	0.0
+ps_0_widha	lamp	luce_c1	0.156	0.042	0.030	0.52	0.88	1.00	0.400	none	0.00	0.0
+vd_1_safex	lamp	luce_c3	0.452	0.051	0.030	1.00	0.91	0.75	0.400	none	0.00	0.0
+vd_1_safex	lamp	luce_c5	0.741	0.091	0.030	1.00	0.90	0.73	0.400	none	0.00	0.0
+vd_1_safex	lamp	luce_c7	0.725	0.116	0.030	1.00	0.90	0.75	0.400	none	0.00	0.0
+vd_1_safex	lamp	luce_c9	0.713	0.135	0.030	1.00	0.88	0.73	0.400	none	0.00	0.0
+vi_1_intla	lamp	luce_c1	0.202	0.219	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+room	probe	v_torso	strength
+ac_0_cnvws	probe	0.467	0.60
+ar_0_mecla	probe	0.585	0.60
+ar_2_newws	probe	0.538	0.60
+cv_0_crnla	probe	0.500	0.60
+cy_0_surla	probe	0.431	0.60
+dr_0_winws	probe	0.611	0.60
+dr_1_dorrv	probe	0.651	0.60
+ea_0_widha	probe	0.779	0.60
+ei_1_intha	probe	0.341	0.60
+fo_0_berws	probe	0.534	0.60
+il_1_hitla	probe	0.500	0.60
+mn_0_noche	probe	0.673	0.60
+ps_0_widha	probe	0.500	0.60
+ps_1_barfg	probe	0.594	0.60
+ps_2_subla	probe	0.500	0.60
+su_0_chews	probe	0.614	0.60
+vd_1_safex	probe	0.440	0.60
+vi_1_intla	probe	0.648	0.60
+vo_1_intha	probe	0.500	0.60
+vo_2_amrms	probe	0.724	0.60
+room	part	name	kind	n	size	r	g	b	alpha	layer	lamp	polygon
+ac_0_cnvws	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+cv_0_crnla	part	foschia_mare	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+cy_0_surla	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+ea_0_widha	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+ei_1_intha	part	cono_luce_c2	dust	30	3	1.00	0.95	0.86	0.28	behind	-	0.232,0.237;0.292,0.237;0.342,0.517;0.182,0.517
+fo_0_berws	part	cono_luce_c1	dust	30	3	1.00	1.00	0.85	0.28	behind	-	0.764,0.244;0.824,0.244;0.874,0.524;0.714,0.524
+lu_0_subla	part	foschia_mare	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+mn_0_noche	part	foschia_mare	mist	6	50	0.70	0.78	0.88	0.06	behind	-	0.000,0.500;1.000,0.500;1.000,0.950;0.000,0.950
+ps_0_widha	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+ps_1_barfg	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+ps_2_subla	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+ps_4_intro	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+su_0_chews	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+ul_bk_o	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+ul_bk_p	part	pulviscolo_subacqueo	dust	40	3	0.70	0.88	1.00	0.18	behind	-	0.000,0.150;1.000,0.150;1.000,0.950;0.000,0.950
+vd_1_safex	part	cono_luce_c3	dust	30	3	1.00	0.91	0.75	0.28	behind	-	0.422,0.066;0.482,0.066;0.532,0.346;0.372,0.346
+vi_1_intla	part	cono_luce_c1	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.172,0.234;0.232,0.234;0.282,0.514;0.122,0.514
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+bl_0_lamst	none	reviewed
+bl_1_noshp	none	reviewed
+bu_1_crsws	none	reviewed
+ck_0_crnha	none	reviewed
+cu_0_crust	none	reviewed
+dp_1_extms	none	reviewed
+ew_0_ishla	none	reviewed
+fh_1_elvha	none	reviewed
+fo_1_bercu	none	reviewed
+gh_1_lamha	none	reviewed
+lz_1_intha	none	reviewed
+lz_2_dorcu	none	reviewed
+op_1_extms	none	reviewed
+ps_1_barfg	none	reviewed
+ps_2_subla	none	reviewed
+ps_4_intro	none	reviewed
+vd_2_safcu	none	reviewed
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+hf_1_intha	floor	0.60	0.32	0.35	0.27	0.70	0	0.10	0.352,0.998;0.356,0.783;0.403,0.713;0.567,0.590;0.605,0.579;0.823,0.637;0.997,0.902;0.998,0.998
+hf_2_diaws	floor	0.85	0.42	0.48	0.27	0.70	0	0.10	0.227,0.852;0.267,0.842;0.581,0.827;0.625,0.831;0.931,0.935;0.998,0.973;0.998,0.998;0.000,0.998
+hf_3_diarv	floor	0.85	0.62	0.69	0.27	0.70	0	0.10	0.000,0.925;0.322,0.835;0.378,0.827;0.683,0.844;0.973,0.990;0.978,0.998;0.034,0.998;0.000,0.994
+mk_0_intws	floor	0.74	0.37	0.43	0.27	0.70	0	0.10	0.113,0.760;0.377,0.723;0.728,0.767;0.783,0.794;0.791,0.950;0.759,0.998;0.266,0.998;0.159,0.887
+mt_0_diaha	floor	0.47	0.18	0.24	0.27	0.70	0	0.10	0.000,0.652;0.698,0.446;0.998,0.552;0.998,0.710;0.959,0.910;0.670,0.998;0.136,0.998;0.000,0.810
+mt_1_diats	floor	0.46	0.36	0.45	0.27	0.70	0	0.10	0.000,0.550;0.562,0.444;0.642,0.458;0.961,0.617;0.975,0.702;0.978,0.883;0.730,0.998;0.000,0.998
+mt_2_gltcu	floor	0.74	0.30	0.55	0.27	0.70	0	0.10	0.306,0.942;0.347,0.898;0.475,0.762;0.480,0.758;0.931,0.717;0.998,0.717;0.998,0.835;0.569,0.942
+mt_3_gltrv	floor	0.51	0.30	0.55	0.27	0.70	0	0.10	0.189,0.646;0.258,0.515;0.386,0.487;0.678,0.487;0.998,0.577;0.998,0.998;0.614,0.998;0.416,0.938
+nq_0_intha	floor	0.26	0.33	0.42	0.27	0.70	0	0.10	0.028,0.640;0.069,0.254;0.228,0.237;0.608,0.469;0.817,0.710;0.814,0.821;0.592,0.998;0.013,0.998
+sh_0_intws	floor	0.21	0.30	0.55	0.27	0.70	0	0.10	0.175,0.771;0.194,0.713;0.611,0.227;0.625,0.215;0.756,0.190;0.822,0.198;0.794,0.983;0.148,0.990
+th_1_tbyws	floor	0.75	0.43	0.64	0.27	0.70	0	0.10	0.469,0.998;0.761,0.781;0.767,0.777;0.905,0.731;0.942,0.733;0.998,0.777;0.998,0.844;0.991,0.998
+room	lamp	name	u	v	radius	r	g	b	intensity	flicker	amp	hz
+at_1_albcu	lamp	luce_c1	0.349	0.141	0.030	1.00	0.98	0.95	0.400	none	0.00	0.0
+hf_1_intha	lamp	luce_c1	0.307	0.060	0.030	1.00	0.99	0.95	0.400	none	0.00	0.0
+hf_1_intha	lamp	luce_c2	0.336	0.060	0.030	1.00	0.97	0.75	0.400	none	0.00	0.0
+hf_1_intha	lamp	luce_c4	0.956	0.268	0.030	1.00	0.91	0.43	0.400	none	0.00	0.0
+hf_1_intha	lamp	luce_c6	0.748	0.190	0.030	1.00	0.94	0.43	0.400	none	0.00	0.0
+hf_1_intha	lamp	luce_c7	0.605	0.040	0.030	1.00	0.90	0.53	0.400	none	0.00	0.0
+jb_0_garin	lamp	luce_c1	0.369	0.077	0.030	1.00	1.00	0.98	0.400	none	0.00	0.0
+ly_1_intha	lamp	luce_c1	0.868	0.117	0.041	1.00	0.90	0.35	0.400	none	0.00	0.0
+ly_1_intha	lamp	luce_c2	0.691	0.140	0.036	1.00	0.84	0.33	0.400	none	0.00	0.0
+ly_5_kenla	lamp	luce_c1	0.168	0.248	0.030	1.00	0.88	0.54	0.400	none	0.00	0.0
+ly_5_kenla	lamp	luce_c3	0.300	0.313	0.030	1.00	0.86	0.53	0.400	none	0.00	0.0
+me_1_pmpws	lamp	luce_c1	0.146	0.353	0.046	1.00	0.98	0.92	0.400	none	0.00	0.0
+me_2_shtgh	lamp	luce_c1	0.093	0.531	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+me_5_rerha	lamp	luce_c1	0.553	0.378	0.030	0.99	1.00	1.00	0.400	none	0.00	0.0
+me_8_sptcu	lamp	luce_c1	0.227	0.190	0.087	1.00	1.00	1.00	0.400	none	0.00	0.0
+mk_0_intws	lamp	luce_c1	0.272	0.191	0.039	1.00	1.00	1.00	0.400	none	0.00	0.0
+mk_0_intws	lamp	luce_c2	0.586	0.222	0.037	1.00	1.00	1.00	0.400	none	0.00	0.0
+mk_0_intws	lamp	luce_c7	0.476	0.204	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+my_1_glofg	lamp	luce_c6	0.377	0.520	0.030	1.00	0.92	0.73	0.400	none	0.00	0.0
+nl_0_hndws	lamp	luce_c2	0.892	0.576	0.035	1.00	0.98	0.76	0.400	none	0.00	0.0
+nl_0_hndws	lamp	luce_c6	0.926	0.508	0.030	1.00	0.97	0.75	0.400	none	0.00	0.0
+nl_0_hndws	lamp	luce_c8	0.792	0.824	0.030	1.00	0.98	0.75	0.400	none	0.00	0.0
+nl_0_hndws	lamp	luce_c9	0.769	0.909	0.030	1.00	0.99	0.76	0.400	none	0.00	0.0
+nl_1_legla	lamp	luce_c4	0.549	0.317	0.030	1.00	0.90	0.72	0.400	none	0.00	0.0
+nl_1_legla	lamp	luce_c5	0.684	0.413	0.030	1.00	0.98	0.74	0.400	none	0.00	0.0
+nl_1_legla	lamp	luce_c6	0.848	0.710	0.030	1.00	0.97	0.80	0.400	none	0.00	0.0
+nl_2_neoha	lamp	neon_tubo	0.786	0.310	0.030	0.82	0.81	1.00	0.450	neon	0.06	7.0
+nl_2_neoha	lamp	luce_c2	0.508	0.731	0.030	1.00	0.94	0.74	0.400	none	0.00	0.0
+nl_2_neoha	lamp	luce_c3	0.507	0.456	0.030	1.00	0.94	0.73	0.400	none	0.00	0.0
+nl_2_neoha	lamp	luce_c4	0.506	0.216	0.030	1.00	0.94	0.64	0.400	none	0.00	0.0
+nl_4_fallen	lamp	neon_tubo	0.789	0.213	0.030	0.77	0.72	1.00	0.450	neon	0.06	7.0
+nl_4_fallen	lamp	luce_c2	0.507	0.456	0.030	1.00	0.94	0.71	0.400	none	0.00	0.0
+nl_4_fallen	lamp	luce_c3	0.508	0.731	0.030	1.00	0.94	0.75	0.400	none	0.00	0.0
+nl_4_fallen	lamp	luce_c4	0.506	0.216	0.030	1.00	0.92	0.62	0.400	none	0.00	0.0
+nq_0_intha	lamp	luce_c2	0.862	0.034	0.030	1.00	0.96	0.80	0.400	none	0.00	0.0
+sh_0_intws	lamp	luce_c2	0.740	0.229	0.047	0.91	0.96	1.00	0.400	none	0.00	0.0
+sh_0_intws	lamp	luce_c3	0.565	0.255	0.030	0.89	0.95	1.00	0.400	none	0.00	0.0
+th_0_rftha	lamp	luce_c1	0.901	0.356	0.030	1.00	1.00	0.79	0.400	none	0.00	0.0
+th_0_rftha	lamp	luce_c3	0.111	0.333	0.030	1.00	0.99	0.73	0.400	none	0.00	0.0
+th_3_snocu	lamp	luce_c2	0.215	0.617	0.030	0.53	0.87	1.00	0.400	none	0.00	0.0
+room	probe	v_torso	strength
+at_1_albcu	probe	0.400	0.60
+hf_1_intha	probe	0.640	0.60
+hf_2_diaws	probe	0.643	0.60
+hf_3_diarv	probe	0.419	0.60
+jb_0_garin	probe	0.507	0.60
+ly_1_intha	probe	0.514	0.60
+ly_2_sltha	probe	0.694	0.60
+ly_3_chaws	probe	0.400	0.60
+ly_4_elems	probe	0.850	0.60
+ly_5_kenla	probe	0.850	0.60
+ly_6_lavha	probe	0.500	0.60
+me_1_pmpws	probe	0.846	0.60
+me_2_shtgh	probe	0.743	0.60
+me_5_rerha	probe	0.500	0.60
+me_8_sptcu	probe	0.500	0.60
+mk_0_intws	probe	0.473	0.60
+mt_0_diaha	probe	0.586	0.60
+mt_1_diats	probe	0.661	0.60
+mt_2_gltcu	probe	0.500	0.60
+mt_3_gltrv	probe	0.500	0.60
+my_1_glofg	probe	0.316	0.60
+nl_0_hndws	probe	0.424	0.60
+nl_1_legla	probe	0.500	0.60
+nl_2_neoha	probe	0.500	0.60
+nl_4_fallen	probe	0.500	0.60
+nq_0_intha	probe	0.404	0.60
+sh_0_intws	probe	0.500	0.60
+th_0_rftha	probe	0.488	0.60
+th_1_tbyws	probe	0.424	0.60
+th_3_snocu	probe	0.272	0.60
+room	part	name	kind	n	size	r	g	b	alpha	layer	lamp	polygon
+at_0_ledbw	part	foschia_tunnel	mist	6	50	0.72	0.70	0.64	0.06	behind	-	0.000,0.450;1.000,0.450;1.000,0.950;0.000,0.950
+at_1_albcu	part	foschia_tunnel	mist	6	50	0.72	0.70	0.64	0.06	behind	-	0.000,0.450;1.000,0.450;1.000,0.950;0.000,0.950
+at_2_intbw	part	foschia_tunnel	mist	6	50	0.72	0.70	0.64	0.06	behind	-	0.000,0.450;1.000,0.450;1.000,0.950;0.000,0.950
+bs_0_intla	part	neve_leggera	snow	40	3	1.00	1.00	1.00	0.22	behind	-	0.000,0.000;1.000,0.000;1.000,0.950;0.000,0.950
+jb_0_garin	part	cono_luce_c1	dust	30	3	1.00	1.00	0.98	0.28	behind	-	0.339,0.092;0.399,0.092;0.449,0.372;0.289,0.372
+lw_0_bwnws	part	foschia_tunnel	mist	6	50	0.72	0.70	0.64	0.06	behind	-	0.000,0.450;1.000,0.450;1.000,0.950;0.000,0.950
+me_0_carla	part	foschia_notte	mist	6	50	0.70	0.76	0.86	0.06	behind	-	0.000,0.550;1.000,0.550;1.000,0.950;0.000,0.950
+me_1_pmpws	part	cono_luce_c1	dust	30	3	1.00	0.98	0.92	0.28	behind	-	0.116,0.376;0.176,0.376;0.226,0.656;0.066,0.656
+me_2_shtgh	part	foschia_notte	mist	6	50	0.70	0.76	0.86	0.06	behind	-	0.000,0.550;1.000,0.550;1.000,0.950;0.000,0.950
+me_5_rerha	part	foschia_notte	mist	6	50	0.70	0.76	0.86	0.06	behind	-	0.000,0.550;1.000,0.550;1.000,0.950;0.000,0.950
+mk_0_intws	part	cono_luce_c2	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.556,0.240;0.616,0.240;0.666,0.520;0.506,0.520
+mt_0_diaha	part	pulviscolo_sole	dust	30	3	1.00	0.95	0.82	0.22	behind	-	0.000,0.200;1.000,0.200;1.000,0.950;0.000,0.950
+mt_1_diats	part	pulviscolo_sole	dust	30	3	1.00	0.95	0.82	0.22	behind	-	0.000,0.200;1.000,0.200;1.000,0.950;0.000,0.950
+mt_2_gltcu	part	pulviscolo_sole	dust	30	3	1.00	0.95	0.82	0.22	behind	-	0.000,0.200;1.000,0.200;1.000,0.950;0.000,0.950
+mt_3_gltrv	part	pulviscolo_sole	dust	30	3	1.00	0.95	0.82	0.22	behind	-	0.000,0.200;1.000,0.200;1.000,0.950;0.000,0.950
+nq_0_intha	part	cono_luce_c2	dust	30	3	1.00	0.96	0.80	0.28	behind	-	0.832,0.049;0.892,0.049;0.942,0.329;0.782,0.329
+sh_0_intws	part	cono_luce_c3	dust	30	3	0.89	0.95	1.00	0.28	behind	-	0.535,0.270;0.595,0.270;0.645,0.550;0.485,0.550
+td_1_tdiws	part	neve_leggera	snow	40	3	1.00	1.00	1.00	0.22	behind	-	0.000,0.000;1.000,0.000;1.000,0.950;0.000,0.950
+td_2_tdiha	part	neve_leggera	snow	40	3	1.00	1.00	1.00	0.22	behind	-	0.000,0.000;1.000,0.000;1.000,0.950;0.000,0.950
+td_3_mnycu	part	neve_leggera	snow	40	3	1.00	1.00	1.00	0.22	behind	-	0.000,0.000;1.000,0.000;1.000,0.950;0.000,0.950
+th_0_rftha	part	cono_luce_c1	dust	30	3	1.00	1.00	0.79	0.28	behind	-	0.871,0.371;0.931,0.371;0.981,0.651;0.821,0.651
+zw_0_intws	part	foschia_tunnel	mist	6	50	0.72	0.70	0.64	0.06	behind	-	0.000,0.450;1.000,0.450;1.000,0.950;0.000,0.950
+room	kind	contact	zmin	zmax	strength	blur	waves	fade	polygon
+at_0_ledbw	none	reviewed
+at_2_intbw	none	reviewed
+fp_1_extws	none	reviewed
+hf_2_diaws	none	reviewed
+hf_3_diarv	none	reviewed
+ly_2_sltha	none	reviewed
+ly_3_chaws	none	reviewed
+ly_4_elems	none	reviewed
+ly_6_lavha	none	reviewed
+me_0_carla	none	reviewed
+me_3_rerws	none	reviewed
+me_6_salcu	none	reviewed
+me_7_olvms	none	reviewed
+me_8_sptcu	none	reviewed
+me_9_dorcu	none	reviewed
+mf_0_medoh	none	reviewed
+te_0_intws	none	reviewed
+tg_0_gtkws	none	reviewed
+tg_1_trkla	none	reviewed
+tg_2_cofws	none	reviewed
+tg_3_oh	none	reviewed
+th_0_rftha	none	reviewed
+th_1_tbyws	none	reviewed
+th_2_stgws	none	reviewed
+th_3_snocu	none	reviewed
+me_0_carla	lamp	fanale_sx	0.580	0.630	0.030	1.00	0.18	0.12	0.350	none	0.00	0.0
+me_0_carla	lamp	fanale_dx	0.910	0.690	0.030	1.00	0.18	0.12	0.350	none	0.00	0.0
+th_3_snocu	lamp	tubo_curvo_c1	0.782	0.171	0.053	0.60	0.85	1.00	0.300	none	0.00	0.0
+nl_1_legla	lamp	insegna_rossa_c1	0.440	0.525	0.058	1.00	0.20	0.25	0.350	none	0.00	0.0
+nq_0_intha	lamp	spia_monitor_1	0.200	0.210	0.030	0.45	1.00	0.55	0.200	none	0.00	0.0
+nq_0_intha	lamp	spia_monitor_2	0.320	0.210	0.030	0.45	1.00	0.55	0.200	none	0.00	0.0
+ly_2_sltha	lamp	candela_c4	0.140	0.271	0.030	0.55	0.70	1.00	0.250	none	0.00	0.0
+ly_2_sltha	lamp	candela_c5	0.287	0.251	0.030	0.55	0.70	1.00	0.250	none	0.00	0.0
+ly_2_sltha	lamp	candela_c9	0.828	0.243	0.030	0.55	0.70	1.00	0.250	none	0.00	0.0
+fi_1_intha	lamp	lampada_c1	0.615	0.279	0.030	1.00	0.90	0.72	0.250	none	0.00	0.0
+hf_2_diaws	lamp	pendente	0.579	0.160	0.035	1.00	0.86	0.60	0.400	none	0.00	0.0
+hf_3_diarv	lamp	pendente	0.451	0.175	0.035	1.00	0.86	0.60	0.400	none	0.00	0.0
+ga_5_rckws	lamp	lampada_2	0.605	0.257	0.040	1.00	1.00	1.00	0.400	none	0.00	0.0
+ga_5_rckws	lamp	lampada_3	0.605	0.342	0.025	1.00	0.99	0.99	0.320	none	0.00	0.0
+ga_5_rckws	lamp	spia_rossa	0.641	0.469	0.020	1.00	0.25	0.20	0.220	none	0.00	0.0
+ga_5_rckws	lamp	faro_muletto	0.909	0.502	0.030	1.00	1.00	1.00	0.250	none	0.00	0.0
+lo_0_tubws	lamp	lampada_tavolo	0.095	0.585	0.060	1.00	0.67	0.33	0.400	none	0.00	0.0
+lo_0_tubws	lamp	faretto_muro	0.226	0.525	0.045	0.90	0.95	1.00	0.450	none	0.00	0.0
+lo_0_tubws	lamp	applique_bronzo	0.660	0.245	0.035	1.00	0.63	0.25	0.400	none	0.00	0.0
+hq_0_bgbrd	lamp	lampada_scrivania	0.426	0.397	0.030	1.00	0.97	0.94	0.320	none	0.00	0.0
+ha_1_revls	lamp	applique_fondo_dx	0.650	0.450	0.025	0.85	1.00	0.83	0.320	none	0.00	0.0
+ga_2_wshms	lamp	spia_rossa	0.739	0.189	0.030	1.00	0.25	0.20	0.300	none	0.00	0.0
+ga_2_wshms	lamp	lampadina_porta	0.818	0.329	0.025	1.00	1.00	1.00	0.400	none	0.00	0.0
+cf_1_ofcha	lamp	lampada_banco_dx	0.738	0.455	0.039	1.00	1.00	1.00	0.400	none	0.00	0.0
+cf_1_ofcha	lamp	soffitto	0.562	0.030	0.040	1.00	0.99	0.93	0.400	none	0.00	0.0
+ce_0_estla	lamp	lampione	0.043	0.327	0.035	1.00	1.00	1.00	0.450	none	0.00	0.0
+ce_0_estla	lamp	lanterne_arco	0.276	0.527	0.030	0.94	0.97	1.00	0.320	none	0.00	0.0
+pc_1_dorws	lamp	lampione_dx	0.984	0.599	0.040	1.00	1.00	1.00	0.400	none	0.00	0.0
+ci_1_barws	lamp	applique_arco	0.533	0.431	0.030	1.00	1.00	0.72	0.400	none	0.00	0.0
+ci_1_barws	lamp	lampadario_alto	0.305	0.135	0.030	1.00	1.00	0.73	0.400	none	0.00	0.0
+hk_0_cskws	lamp	applique_dx	0.779	0.282	0.035	1.00	1.00	1.00	0.400	none	0.00	0.0
+ci_2_widha	lamp	lampadario_sx	0.195	0.350	0.035	1.00	1.00	0.81	0.400	none	0.00	0.0
+ci_2_widha	lamp	lampadario_c	0.320	0.300	0.030	1.00	1.00	0.82	0.400	none	0.00	0.0
+ce_1_lotws	lamp	lanterne_arco	0.676	0.350	0.030	0.93	0.95	1.00	0.320	none	0.00	0.0
+ce_1_lotws	lamp	lampada_fondo	0.760	0.330	0.025	1.00	1.00	1.00	0.320	none	0.00	0.0
+su_0_chews	lamp	faro_sub	0.707	0.168	0.030	0.01	0.64	1.00	0.400	none	0.00	0.0
+me_5_rerha	lamp	faro_serra	0.360	0.141	0.030	1.00	1.00	0.99	0.400	none	0.00	0.0
+me_1_pmpws	lamp	lampada_cappella	0.564	0.373	0.025	1.00	0.99	0.95	0.320	none	0.00	0.0
+me_0_carla	lamp	lampada_capanno	0.085	0.575	0.020	1.00	0.90	0.76	0.300	none	0.00	0.0
+ga_5_rckws	part	cono_luce_lampada_2	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.581,0.277;0.629,0.277;0.658,0.505;0.552,0.505
+ga_5_rckws	part	cono_luce_lampada_3	dust	30	3	1.00	0.99	0.99	0.28	behind	-	0.585,0.362;0.625,0.362;0.649,0.572;0.561,0.572
+lo_0_tubws	part	cono_luce_applique_bronzo	dust	30	3	1.00	0.63	0.25	0.28	behind	-	0.639,0.265;0.681,0.265;0.706,0.487;0.614,0.487
+hq_0_bgbrd	part	cono_luce_lampada_scrivania	dust	30	3	1.00	0.97	0.94	0.28	behind	-	0.406,0.417;0.446,0.417;0.470,0.633;0.382,0.633
+ga_2_wshms	part	cono_luce_lampadina_porta	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.798,0.349;0.838,0.349;0.862,0.559;0.774,0.559
+cf_1_ofcha	part	cono_luce_soffitto	dust	30	3	1.00	0.99	0.93	0.28	behind	-	0.538,0.050;0.586,0.050;0.615,0.278;0.509,0.278
+ce_0_estla	part	cono_luce_lampione	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.022,0.347;0.064,0.347;0.089,0.569;0.000,0.569
+ci_1_barws	part	cono_luce_applique_arco	dust	30	3	1.00	1.00	0.72	0.28	behind	-	0.513,0.451;0.553,0.451;0.577,0.667;0.489,0.667
+ci_1_barws	part	cono_luce_lampadario_alto	dust	30	3	1.00	1.00	0.73	0.28	behind	-	0.285,0.155;0.325,0.155;0.349,0.371;0.261,0.371
+hk_0_cskws	part	cono_luce_applique_dx	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.758,0.302;0.800,0.302;0.825,0.524;0.733,0.524
+ci_2_widha	part	cono_luce_lampadario_sx	dust	30	3	1.00	1.00	0.81	0.28	behind	-	0.174,0.370;0.216,0.370;0.241,0.592;0.149,0.592
+ci_2_widha	part	cono_luce_lampadario_c	dust	30	3	1.00	1.00	0.82	0.28	behind	-	0.300,0.320;0.340,0.320;0.364,0.536;0.276,0.536
+ce_1_lotws	part	cono_luce_lanterne_arco	dust	30	3	0.93	0.95	1.00	0.28	behind	-	0.656,0.370;0.696,0.370;0.720,0.586;0.632,0.586
+ce_1_lotws	part	cono_luce_lampada_fondo	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.740,0.350;0.780,0.350;0.804,0.560;0.716,0.560
+su_0_chews	part	cono_luce_faro_sub	dust	30	3	0.01	0.64	1.00	0.28	behind	-	0.687,0.188;0.727,0.188;0.751,0.404;0.663,0.404
+me_5_rerha	part	cono_luce_faro_serra	dust	30	3	1.00	1.00	0.99	0.28	behind	-	0.340,0.161;0.380,0.161;0.404,0.377;0.316,0.377
+me_1_pmpws	part	cono_luce_lampada_cappella	dust	30	3	1.00	0.99	0.95	0.28	behind	-	0.544,0.393;0.584,0.393;0.608,0.603;0.520,0.603
+hl_1_elews	lamp	faretto_1	0.735	0.351	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+hl_1_elews	lamp	faretto_2	0.775	0.287	0.020	1.00	0.98	0.94	0.320	glow	0.00	0.0
+hl_1_elews	lamp	faretto_3	0.233	0.258	0.020	1.00	0.94	0.86	0.320	glow	0.00	0.0
+hl_1_elews	lamp	faretto_4	0.934	0.229	0.020	1.00	1.00	1.00	0.320	glow	0.00	0.0
+hl_1_elews	lamp	faretto_5	0.082	0.173	0.020	0.99	1.00	0.98	0.320	glow	0.00	0.0
+hl_1_elews	lamp	faretto_6	0.450	0.165	0.020	1.00	1.00	1.00	0.320	glow	0.00	0.0
+hl_1_elews	lamp	faretto_7	0.567	0.173	0.020	0.99	0.99	1.00	0.320	glow	0.00	0.0
+hl_1_elews	lamp	faretto_8	0.688	0.153	0.020	0.98	1.00	1.00	0.320	glow	0.00	0.0
+hl_1_elews	lamp	faretto_11	0.332	0.126	0.020	1.00	1.00	1.00	0.320	glow	0.00	0.0
+hl_1_elews	lamp	faretto_12	0.211	0.047	0.025	1.00	1.00	1.00	0.360	glow	0.00	0.0
+hl_1_elews	lamp	faretto_13	0.817	0.099	0.020	0.99	1.00	1.00	0.320	glow	0.00	0.0
+hl_1_elews	lamp	lampadario_1	0.354	0.136	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+hl_1_elews	lamp	lampadario_2	0.706	0.162	0.030	0.99	0.99	1.00	0.400	none	0.00	0.0
+hl_1_elews	lamp	schermo_verde_1	0.069	0.126	0.025	0.01	1.00	0.18	0.100	glow	0.00	0.0
+hl_1_elews	lamp	schermo_verde_2	0.017	0.263	0.025	0.00	1.00	0.18	0.100	glow	0.00	0.0
+hl_1_elews	lamp	schermo_verde_3	0.469	0.312	0.025	0.01	1.00	0.22	0.100	glow	0.00	0.0
+hl_1_elews	lamp	schermo_verde_4	0.857	0.388	0.025	0.03	1.00	0.05	0.100	glow	0.00	0.0
+hl_0_dorrv	lamp	faretto_1	0.605	0.356	0.025	1.00	1.00	1.00	0.360	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_2	0.744	0.371	0.025	1.00	1.00	1.00	0.360	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_3	0.796	0.408	0.020	1.00	1.00	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_4	0.825	0.454	0.020	1.00	0.97	0.99	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_5	0.853	0.275	0.020	0.99	0.99	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_6	0.256	0.263	0.020	0.98	0.98	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_7	0.140	0.183	0.020	1.00	1.00	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_8	0.762	0.160	0.020	0.98	0.98	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_9	0.877	0.094	0.020	0.98	0.99	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_10	0.252	0.075	0.020	0.99	0.99	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_11	0.689	0.035	0.020	1.00	0.98	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_12	0.597	0.060	0.020	1.00	0.97	0.96	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_13	0.346	0.150	0.020	0.96	0.97	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_14	0.652	0.195	0.020	0.98	1.00	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	lampadario_1	0.315	0.027	0.030	1.00	1.00	1.00	0.400	none	0.00	0.0
+hl_0_dorrv	lamp	lampadario_2	0.826	0.122	0.030	0.99	1.00	1.00	0.400	none	0.00	0.0
+hl_0_dorrv	lamp	lampadario_3	0.522	0.222	0.030	0.91	0.94	1.00	0.400	none	0.00	0.0
+hl_0_dorrv	lamp	schermo_verde_1	0.745	0.297	0.025	0.15	1.00	0.35	0.100	glow	0.00	0.0
+hl_0_dorrv	lamp	schermo_verde_3	0.640	0.318	0.025	0.19	1.00	0.37	0.100	glow	0.00	0.0
+hl_0_dorrv	lamp	schermo_verde_4	0.677	0.361	0.025	0.07	1.00	0.10	0.100	glow	0.00	0.0
+hl_0_dorrv	lamp	schermo_verde_5	0.856	0.421	0.025	0.25	1.00	0.06	0.100	glow	0.00	0.0
+hl_0_dorrv	lamp	schermo_verde_6	0.896	0.455	0.025	0.00	1.00	0.08	0.100	glow	0.00	0.0
+hl_2_glot	lamp	faretto_1	0.296	0.078	0.025	1.00	1.00	1.00	0.360	none	0.00	0.0
+hl_2_glot	lamp	faretto_3	0.482	0.125	0.025	1.00	1.00	1.00	0.360	none	0.00	0.0
+hl_2_glot	lamp	faretto_5	0.661	0.129	0.025	1.00	0.99	1.00	0.360	none	0.00	0.0
+hl_2_glot	lamp	faretto_6	0.861	0.092	0.025	1.00	1.00	1.00	0.360	none	0.00	0.0
+hl_2_glot	lamp	faretto_10	0.149	0.297	0.025	0.99	0.99	1.00	0.360	none	0.00	0.0
+hl_2_glot	lamp	faretto_11	0.370	0.334	0.020	0.98	0.99	1.00	0.320	none	0.00	0.0
+hl_2_glot	lamp	faretto_12	0.561	0.345	0.020	0.99	0.99	1.00	0.320	none	0.00	0.0
+hl_2_glot	lamp	faretto_13	0.758	0.338	0.020	0.99	0.99	1.00	0.320	none	0.00	0.0
+hl_2_glot	lamp	schermo_verde_1	0.108	0.271	0.025	0.08	1.00	0.31	0.100	glow	0.00	0.0
+hl_2_glot	lamp	schermo_verde_2	0.233	0.298	0.025	0.07	1.00	0.33	0.100	glow	0.00	0.0
+hl_2_glot	lamp	schermo_verde_3	0.317	0.316	0.025	0.10	1.00	0.28	0.100	glow	0.00	0.0
+ga_1_entha	lamp	spia_rossa	0.685	0.307	0.025	1.00	0.25	0.20	0.300	none	0.00	0.0
+hl_1_elews	part	cono_luce_faretto_1	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.705,0.366;0.765,0.366;0.815,0.646;0.655,0.646
+hl_1_elews	part	cono_luce_lampadario_1	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.324,0.151;0.384,0.151;0.434,0.431;0.274,0.431
+hl_1_elews	part	cono_luce_lampadario_2	dust	30	3	0.99	0.99	1.00	0.28	behind	-	0.676,0.177;0.736,0.177;0.786,0.457;0.626,0.457
+hl_0_dorrv	part	cono_luce_faretto_1	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.580,0.368;0.630,0.368;0.672,0.602;0.538,0.602
+hl_0_dorrv	part	cono_luce_faretto_2	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.719,0.384;0.769,0.384;0.811,0.617;0.677,0.617
+hl_0_dorrv	part	cono_luce_faretto_3	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.776,0.418;0.816,0.418;0.849,0.605;0.743,0.605
+hl_0_dorrv	part	cono_luce_lampadario_1	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.285,0.042;0.345,0.042;0.395,0.322;0.235,0.322
+hl_0_dorrv	part	cono_luce_lampadario_2	dust	30	3	0.99	1.00	1.00	0.28	behind	-	0.796,0.137;0.856,0.137;0.906,0.417;0.746,0.417
+hl_0_dorrv	part	cono_luce_lampadario_3	dust	30	3	0.91	0.94	1.00	0.28	behind	-	0.492,0.237;0.552,0.237;0.602,0.517;0.442,0.517
+hl_2_glot	part	cono_luce_faretto_10	dust	30	3	0.99	0.99	1.00	0.28	behind	-	0.124,0.309;0.174,0.309;0.216,0.543;0.082,0.543
+hl_2_glot	part	cono_luce_faretto_11	dust	30	3	0.98	0.99	1.00	0.28	behind	-	0.350,0.344;0.390,0.344;0.423,0.531;0.317,0.531
+hl_2_glot	part	cono_luce_faretto_12	dust	30	3	0.99	0.99	1.00	0.28	behind	-	0.541,0.355;0.581,0.355;0.614,0.542;0.508,0.542
+hl_2_glot	part	cono_luce_faretto_13	dust	30	3	0.99	0.99	1.00	0.28	behind	-	0.738,0.348;0.778,0.348;0.811,0.535;0.705,0.535
+hl_0_dorrv	lamp	faretto_15	0.423	0.026	0.020	0.99	1.00	1.00	0.320	none	0.00	0.0
+hl_0_dorrv	lamp	faretto_16	0.508	0.057	0.020	0.99	1.00	1.00	0.320	none	0.00	0.0
+hl_1_elews	part	cono_luce_c5	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.059,0.323;0.119,0.323;0.169,0.603;0.009,0.603
+hl_1_elews	part	cono_luce_c9	dust	30	3	1.00	1.00	1.00	0.28	behind	-	0.495,0.341;0.555,0.341;0.605,0.621;0.445,0.621

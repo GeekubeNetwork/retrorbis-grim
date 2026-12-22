@@ -1,0 +1,32 @@
+# ---- Next-Gen Scene shader options (all ON in Remaster HD; Master OFF disables the entire mod) ----
+# Each effect has a toggle (true/false) and a strength 0..2 (1.0 = default calibration; out-of-range values are clamped). Also editable in F10 > Scene.
+# Rim lighting on 3D characters, tinted by the room's primary lamp (character pixels only).
+scene_rim = true
+scene_rim_strength = 1.00
+# Contact shadows / micro-AO beneath character feet and 3D objects (only where background Z is close, preventing halos behind heads).
+scene_contact = true
+scene_contact_strength = 1.00
+# Selective HDR bloom: bright highlights only (lamps, neon, reflections), keeping midtones clean.
+scene_bloom = true
+scene_bloom_strength = 1.00
+# Screen-space character reflections beneath feet on polished floor/water surfaces.
+scene_ssr = true
+scene_ssr_strength = 1.00
+# Depth haze (seafloor 0.30, water rooms 0.16, interiors 0.07; multiplied by strength).
+scene_fog = true
+scene_fog_strength = 1.00
+# Dual-layer animated underwater caustics (Year 3 seafloor rooms).
+scene_caustics = true
+scene_caustics_strength = 0.69
+# 35mm film halation (warm red-orange glow around strong highlights).
+scene_halation = true
+scene_halation_strength = 1.00
+# Adaptive cinematic vignette (lighter in dark rooms).
+scene_vignette = true
+scene_vignette_strength = 1.00
+# Diagonal volumetric window shafts.
+scene_windows = true
+scene_windows_strength = 1.00
+# Subtle modern anamorphic lens flare on bright windows (thin horizontal streak + small ghost).
+scene_flare = true
+scene_flare_strength = 1.00

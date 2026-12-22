@@ -1,0 +1,7 @@
+src/target/
+dist/
+tmp/
+_archive/
+__pycache__/
+*.pyc
+BRIEF_NEXT.md

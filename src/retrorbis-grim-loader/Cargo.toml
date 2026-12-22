@@ -1,0 +1,20 @@
+[package]
+name = "retrorbis-grim-loader"
+description = "RetrOrbis graphics and display mod loader for Grim Fandango Remastered (32-bit glu32.dll proxy, zero external crates)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+dev-tools = []
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+retrorbis-grim-lab = { path = "../retrorbis-grim-lab" }
+
+[dev-dependencies]
+retrorbis-grim-formats = { path = "../retrorbis-grim-formats" }

@@ -1,0 +1,9 @@
+[package]
+name = "retrorbis-grim-formats"
+description = "GrimE (Grim Fandango 1998) format readers: BM/ZBM, 3DO, COS, SET, Lua header; PNG/glTF writers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

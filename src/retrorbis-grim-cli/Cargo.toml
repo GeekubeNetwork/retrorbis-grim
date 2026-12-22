@@ -1,0 +1,15 @@
+[package]
+name = "retrorbis-grim-cli"
+description = "Command line for the Grim step-1 extractors"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "retrorbis-grim"
+path = "src/main.rs"
+
+[dependencies]
+retrorbis-grim-lab = { path = "../retrorbis-grim-lab" }
+retrorbis-grim-formats = { path = "../retrorbis-grim-formats" }

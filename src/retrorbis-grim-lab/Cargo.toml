@@ -1,0 +1,9 @@
+[package]
+name = "retrorbis-grim-lab"
+description = "Reader for GrimE LABN archives (our own code, zero dependencies)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
