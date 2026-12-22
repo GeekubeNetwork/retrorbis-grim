@@ -477,7 +477,7 @@ constexpr Tr SEC_SCYTHE_NOTE = {"Every doorway crossed in the Land of the Dead l
 constexpr Tr SEC_SCYTHE_ROOMS_FMT = {"Unique Rooms Visited: %d", "Stanze Uniche Visitate: %d"};
 constexpr Tr SEC_SCYTHE_CUR_FMT = {"Current Room: %s", "Stanza Attuale: %s"};
 constexpr Tr SEC_SCYTHE_BUTTON = {"Sharpen Scythe##retrorbis_secret_scythe", "Affila la Falce##retrorbis_secret_scythe"};
-constexpr Tr SEARCH_CLUE_TIP = {"Search remembers more than settings...", "La ricerca ricorda più delle sole impostazioni..."};
+constexpr Tr SEARCH_CLUE_TIP = {"Search knows more than settings — try a name, a place, a year, or a secret from the Land of the Dead...", "La ricerca sa più delle sole impostazioni — prova un nome, un luogo, un anno o un segreto della Terra dei Morti..."};
 constexpr Tr SEC_BC_VERSES[5] = {
     {"Smoke curls slow above the espresso cup; even hollow ribs remember how to hum.", "Il fumo sale lento sopra l'espresso; persino le costole vuote ricordano come vibrare."},
     {"Fog on the harbor, neon on the tide; a skeleton walks where the living hide.", "Nebbia sul porto, neon sulla marea; uno scheletro cammina dove i vivi si nascondono."},

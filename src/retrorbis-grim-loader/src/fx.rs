@@ -928,14 +928,15 @@ void main() {
     if (u_noir > 0.001) {
         // Calavera Silver Screen Noir: 1940s high-contrast silver-halide monochrome with warm shadow tint and fine film grain
         float nl = dot(c, vec3(0.299, 0.587, 0.114));
-        float sc = clamp(smoothstep(0.05, 0.94, nl) * 0.72 + nl * 0.34, 0.0, 1.0);
-        sc = clamp((sc - 0.5) * 1.18 + 0.5, 0.0, 1.0);
+        float lift = pow(clamp(nl * 1.14 + 0.025, 0.0, 1.0), 0.86);
+        float sc = clamp(smoothstep(0.04, 0.95, lift) * 0.65 + lift * 0.38, 0.0, 1.0);
+        sc = clamp((sc - 0.48) * 1.12 + 0.50, 0.0, 1.0);
         vec3 tint = mix(vec3(0.95, 0.92, 0.87), vec3(1.03, 1.02, 0.99), sc);
         vec3 nc = clamp(vec3(sc) * tint, 0.0, 1.0);
         float fg = (hash12(floor(gl_FragCoord.xy * 0.5) + vec2(u_frame * 1.37, u_frame * 0.73)) - 0.5) * 0.055;
         nc = clamp(nc + fg * smoothstep(0.0, 0.08, sc), 0.0, 1.0);
         vec2 nd = ((uv - cc) / rs) * vec2(rs.x * u_size.x / max(rs.y * u_size.y, 1.0), 1.0);
-        nc *= 1.0 - 0.24 * smoothstep(0.55, 1.15, length(nd));
+        nc *= 1.0 - 0.18 * smoothstep(0.55, 1.15, length(nd));
         c = mix(c, nc, u_noir);
     }
     if (u_on.w > 0.5 && u_vignette > 0.0) {

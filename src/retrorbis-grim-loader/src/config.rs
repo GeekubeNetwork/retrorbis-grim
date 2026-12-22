@@ -545,7 +545,7 @@ pub fn secret_code_name(query: &str) -> Option<&'static str> {
         "deeds" | "el marrow" => Some("deeds"),
         "1998" => Some("1998"),
         "retrorbis" | "geekube" => Some("retrorbis"),
-        "playtime" | "/played" => Some("playtime"),
+        "playtime" | "played" | "/played" => Some("playtime"),
         "calavera" => Some("calavera"),
         "bluecasket" => Some("bluecasket"),
         "bonewagon" => Some("bonewagon"),

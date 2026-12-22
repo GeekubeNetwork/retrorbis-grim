@@ -450,6 +450,37 @@ void faux_bold_last(const char* t, const char* tend = nullptr) {
 static const float SEC_SHIFT = 9.0f;   // F10 section bars: left diamond, arrow and title moved right by 9u
 bool section_header(const char* label, ImGuiTreeNodeFlags flags);
 void title_pop() { ImGui::PopFont(); }
+void draw_centered_wrapped_dim(const char* text, float scale) {
+    if (!text || !text[0]) return;
+    ImGui::PushFont(g_fb, ImGui::GetStyle().FontSizeBase * scale);
+    float av = ImGui::GetContentRegionAvail().x;
+    if (av < 60.0f) av = 60.0f;
+    float base_x = ImGui::GetCursorPosX();
+    const char* p = text;
+    while (*p) {
+        while (*p == ' ') p++;
+        if (!*p) break;
+        const char* line_end = p;
+        const char* scan = p;
+        while (*scan) {
+            const char* wend = scan;
+            while (*wend && *wend != ' ') wend++;
+            float w = ImGui::CalcTextSize(p, wend).x;
+            if (w > av && line_end > p) break;
+            line_end = wend;
+            scan = wend;
+            while (*scan == ' ') scan++;
+        }
+        float lw = ImGui::CalcTextSize(p, line_end).x;
+        float off = (av - lw) * 0.5f;
+        ImGui::SetCursorPosX(base_x + (off > 0.0f ? off : 0.0f));
+        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+        ImGui::TextUnformatted(p, line_end);
+        ImGui::PopStyleColor();
+        p = line_end;
+    }
+    ImGui::PopFont();
+}
 void text_centered(const char* t, const ImVec4& col, bool title, float k) {
     if (title) title_push(k);
     float tw = ImGui::CalcTextSize(t).x, av = ImGui::GetContentRegionAvail().x;
@@ -1018,7 +1049,7 @@ int secret_code() {
     if (!strcmp(g_q, "deeds") || !strcmp(g_q, "el marrow")) return SEC_DEEDS;
     if (!strcmp(g_q, "1998")) return SEC_1998;
     if (!strcmp(g_q, "retrorbis") || !strcmp(g_q, "geekube")) return SEC_RETRORBIS;
-    if (!strcmp(g_q, "playtime") || !strcmp(g_q, "/played")) return SEC_PLAYTIME;
+    if (!strcmp(g_q, "playtime") || !strcmp(g_q, "played") || !strcmp(g_q, "/played")) return SEC_PLAYTIME;
     if (!strcmp(g_q, "calavera")) return SEC_CALAVERA;
     if (!strcmp(g_q, "bluecasket")) return SEC_BLUECASKET;
     if (!strcmp(g_q, "bonewagon")) return SEC_BONEWAGON;
@@ -2573,9 +2604,7 @@ int retrorbis_ovl_frame(RetrOrbisOvl* s, RetrOrbisLogFn logfn) {
     if (s->save_status == 1 && s->save_alpha > 0.0f) { ImGui::SameLine(); ImGui::TextColored(ImVec4(0.4f, 1, 0.4f, s->save_alpha), "%s", T(S::SAVED)); }
     if (s->save_status == 2 && s->save_alpha > 0.0f) { ImGui::SameLine(); ImGui::TextColored(ImVec4(1, 0.4f, 0.4f, s->save_alpha), "%s", T(S::SAVE_ERR)); }
     ImGui::Spacing();
-    ImGui::PushTextWrapPos(0.0f);
-    ImGui::TextDisabled("%s", T(S::F10_CLUES[g_f10_clue % 13]));
-    ImGui::PopTextWrapPos();
+    draw_centered_wrapped_dim(T(S::F10_CLUES[g_f10_clue % 13]), 1.07f);
     if (secret_code() == SEC_SPROUTELLA) sproutella_petals();
     if (g_embers_on) golden_embers();
     deco_frame();

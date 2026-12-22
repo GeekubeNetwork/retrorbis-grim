@@ -1534,6 +1534,8 @@ fn language_width_demake_playtime_and_hud_button() {
     // 2. Secret codes playtime / /played and 1998
     assert_eq!(crate::config::secret_code_name("playtime"), Some("playtime"));
     assert_eq!(crate::config::secret_code_name("  /PLAYED "), Some("playtime"));
+    assert_eq!(crate::config::secret_code_name("played"), Some("playtime"));
+    assert_eq!(crate::config::secret_code_name("  PLAYED "), Some("playtime"));
     assert_eq!(crate::config::secret_code_name("1998"), Some("1998"));
     assert_eq!(crate::config::secret_code_name("unknown"), None);
     assert!(ovl.contains("\"/played\"") && ovl.contains("\"playtime\""), "playtime and /played wired in retrorbis_grim_ovl.cpp");
