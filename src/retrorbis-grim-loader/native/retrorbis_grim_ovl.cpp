@@ -450,13 +450,14 @@ void faux_bold_last(const char* t, const char* tend = nullptr) {
 static const float SEC_SHIFT = 9.0f;   // F10 section bars: left diamond, arrow and title moved right by 9u
 bool section_header(const char* label, ImGuiTreeNodeFlags flags);
 void title_pop() { ImGui::PopFont(); }
-void draw_centered_wrapped_dim(const char* text, float scale) {
+void draw_centered_wrapped_dim(const char* text, float scale, bool bold_prefix = false) {
     if (!text || !text[0]) return;
     ImGui::PushFont(g_fb, ImGui::GetStyle().FontSizeBase * scale);
     float av = ImGui::GetContentRegionAvail().x;
     if (av < 60.0f) av = 60.0f;
     float base_x = ImGui::GetCursorPosX();
     const char* p = text;
+    bool first = true;
     while (*p) {
         while (*p == ' ') p++;
         if (!*p) break;
@@ -474,9 +475,30 @@ void draw_centered_wrapped_dim(const char* text, float scale) {
         float lw = ImGui::CalcTextSize(p, line_end).x;
         float off = (av - lw) * 0.5f;
         ImGui::SetCursorPosX(base_x + (off > 0.0f ? off : 0.0f));
-        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-        ImGui::TextUnformatted(p, line_end);
-        ImGui::PopStyleColor();
+        const char* colon = nullptr;
+        if (first && bold_prefix) {
+            for (const char* q = p; q < line_end; q++) { if (*q == ':') { colon = q; break; } }
+        }
+        if (colon) {
+            ImVec4 dim_col = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+            ImVec4 bcol = g_pal.text2;
+            ImGui::PushStyleColor(ImGuiCol_Text, bcol);
+            ImGui::TextUnformatted(p, colon + 1);
+            ImVec2 mn = ImGui::GetItemRectMin();
+            ImGui::GetWindowDrawList()->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(mn.x + 0.6f, mn.y), ImGui::GetColorU32(bcol), p, colon + 1);
+            ImGui::PopStyleColor();
+            if (colon + 1 < line_end) {
+                ImGui::SameLine(0.0f, 0.0f);
+                ImGui::PushStyleColor(ImGuiCol_Text, dim_col);
+                ImGui::TextUnformatted(colon + 1, line_end);
+                ImGui::PopStyleColor();
+            }
+        } else {
+            ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+            ImGui::TextUnformatted(p, line_end);
+            ImGui::PopStyleColor();
+        }
+        first = false;
         p = line_end;
     }
     ImGui::PopFont();
@@ -1937,11 +1959,7 @@ int retrorbis_ovl_frame(RetrOrbisOvl* s, RetrOrbisLogFn logfn) {
         text_centered(T(S::WEL_SAVE_HINT), g_pal.text2, false, 1.0f);
         ImGui::Separator();
         royale_divider_mark();
-        ImGui::PushTextWrapPos(0.0f);   // unofficial-mod disclaimer
-        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-        ImGui::TextWrapped("%s", T(S::CREDITS_DISCLAIMER));
-        ImGui::PopStyleColor();
-        ImGui::PopTextWrapPos();
+        draw_centered_wrapped_dim(T(S::CREDITS_DISCLAIMER), 1.0f);   // unofficial-mod disclaimer
         ImGui::Separator();
         // buttons in order Close, Open Panel (<key>), Do Not Show Again (the last one closes and turns the welcome off at startup): centred
         char open_lbl[96];
@@ -2604,7 +2622,7 @@ int retrorbis_ovl_frame(RetrOrbisOvl* s, RetrOrbisLogFn logfn) {
     if (s->save_status == 1 && s->save_alpha > 0.0f) { ImGui::SameLine(); ImGui::TextColored(ImVec4(0.4f, 1, 0.4f, s->save_alpha), "%s", T(S::SAVED)); }
     if (s->save_status == 2 && s->save_alpha > 0.0f) { ImGui::SameLine(); ImGui::TextColored(ImVec4(1, 0.4f, 0.4f, s->save_alpha), "%s", T(S::SAVE_ERR)); }
     ImGui::Spacing();
-    draw_centered_wrapped_dim(T(S::F10_CLUES[g_f10_clue % 13]), 1.07f);
+    draw_centered_wrapped_dim(T(S::F10_CLUES[g_f10_clue % 13]), 1.07f, true);
     if (secret_code() == SEC_SPROUTELLA) sproutella_petals();
     if (g_embers_on) golden_embers();
     deco_frame();

@@ -28,7 +28,7 @@ Install and update directly through **RetrOrbis Launcher** — it verifies your 
 
 | File | Size (Bytes) | SHA-256 |
 | --- | ---: | --- |
-| `retrorbis-grim-v1.0.0.zip` | 2,652,594 | `b9e77ab105c23cbf7bafa95e2737ae6a9d40d1e87c715e63d9b6076b3e3fff58` |
+| `retrorbis-grim-v1.0.0.zip` | 2,652,938 | `5fd18b34cac890545603c5f5049dff2319f547e0e49a025f99aa4a53c3297f2b` |
 | `retrorbis-grim-hd-assets.retrorbis` *(reassembled)* | 2,586,673,561 | `fa4cc589ece8cc09e5e7ebca9678a5ac83136d9753a775021fe19b6ae6087268` |
 | `retrorbis-grim-hd-assets.retrorbis.part01` | 1,293,336,781 | `10b853c2bfb2a51897ce7d39f7feb118c8c3228059c1c3c1281502676ddfa8d6` |
 | `retrorbis-grim-hd-assets.retrorbis.part02` | 1,293,336,780 | `9ab85a1643095a39aa8ea793f41c81a5481c2e94d12c14d2afbfec4cbea75cd4` |
