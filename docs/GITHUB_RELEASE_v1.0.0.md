@@ -1,28 +1,29 @@
-# RetrOrbis for Grim Fandango v1.0.0
-
 **Developer:** Geekube Network · [retrorbis.com](https://retrorbis.com)  
 **Mod ID:** `retrorbis_grim` · **License:** MIT
 
-The first stable release of **RetrOrbis for Grim Fandango**, a graphics, display, and quality-of-life remaster mod for *Grim Fandango Remastered* on Windows. It loads as a lightweight 32-bit `glu32.dll` next to `GrimFandango.exe`, leaving all original game files untouched.
+The first stable release of **RetrOrbis for Grim Fandango**, a graphics, display, and quality-of-life remaster mod for *Grim Fandango Remastered* on Windows. It loads as a lightweight 32-bit `glu32.dll` proxy next to `GrimFandango.exe`, leaving all original game files untouched.
 
 ## Highlights
 
-- **HD Backgrounds & Movies:** Full 2,486-asset HD reconstruction pack (PNG backgrounds, animated doors and props, HD sprites, and widescreen movies) with automatic 32-bit memory management.
-- **CRT & Look Presets:** Curated Looks, per-zone color grading, curved CRT and scanlines, bloom, vignette, chromatic aberration, film grain, scene reflections, painted-lamp glow, and smooth cross-fades on every Look change and toggle.
-- **Extended 16:9 Widescreen:** True 16:9 presentation with adaptive edge curve, cursor remapping, and playable side areas.
-- **In-Game Control Panel & Customizable Keybinds:** Art Deco control panel (`F10` or clickable top-right RetrOrbis logo icon), English and Italian UI, persistent custom keybinds (`RetrOrbis/grim/config/keybinds.toml`), playtime tracker, and `F8` screenshots.
-- **Clean Footprint:** Every mod file lives in `RetrOrbis/grim/`; nothing is written to the game root at runtime, and no original game file is modified.
+- **HD Assets & Movies:** Full 2,486-asset HD reconstruction pack (PNG backgrounds, animated `.bm` doors and props, standalone HD sprites, and Media Foundation HD `.snm` widescreen movies) with automatic 32-bit memory management.
+- **Looks, Custom Shaders & CRT Emulation:** Custom post-processing shaders, curated visual Looks, per-zone color grading, curved CRT and scanlines, glass vignette, chromatic aberration, film grain, bloom, CRT Degauss (`F4`), and smooth cross-fades driven by the global **Transition Speed** slider.
+- **Scene Lighting, Reflections & Particles:** Per-room character reflections, painted-lamp glow, character light probes, depth-guided background occlusion, and stateless ambient particles.
+- **Extended 16:9 Widescreen & Movie Post-Processing:** True 16:9 presentation with adaptive edge curve, mouse and cursor remapping, playable side areas, plus optional debanding and FidelityFX-style CAS sharpening for in-game movies.
+- **In-Game Control Panel (`F10`), Hotkeys & Presets:** Art Deco **Calavera Café Royale** panel (plus Classic and Slate palettes, adjustable opacity, live user presets, real-time search, and a clickable top-right pre-CRT **RetrOrbis logo icon**), live Original vs. Remastered A/B toggle (`F12`), PNG screenshots (`F8`), playtime tracker, customizable keybinds (`RetrOrbis/grim/config/keybinds.toml`), and live English/Italian UI switching (`en.toml`, `it.toml`).
+- **Hidden Easter Eggs:** Secret codes, hidden retro shaders, and subtle spoiler-free clues tucked inside the `F10` panel for curious Grim veterans.
+- **Zero-Touch Footprint:** Every mod file lives under `RetrOrbis/grim/`; nothing is written to the game root at runtime, and no original game file is modified.
 
 ## Installation
 
-### 1-Click Install (Recommended)
+### 1-Click Install with RetrOrbis Launcher (Recommended)
 
-Install and update directly through **RetrOrbis Launcher** — it verifies your original game files, downloads and reassembles the HD Assets Delta Pack automatically, and keeps your custom settings and keybinds across updates.
+Install and update in a single click through **RetrOrbis Launcher**. It verifies your original game files, downloads both the Mod Pack and the `.retrorbis` HD Assets Delta Pack (`retrorbis-grim-hd-assets.retrorbis`), reassembles the HD assets automatically into `RetrOrbis/grim/assets/`, and preserves your settings, presets, and custom keybinds across updates.
 
 ### Manual Installation
 
-1. Extract the contents of `retrorbis-grim-v1.0.0/` from `retrorbis-grim-v1.0.0.zip` (`glu32.dll` and the `RetrOrbis/` folder) into your *Grim Fandango Remastered* directory next to `GrimFandango.exe`.
-2. For HD assets, use **RetrOrbis Launcher** to install and unpack `retrorbis-grim-hd-assets.retrorbis` (split across `.part01` and `.part02` on GitHub Releases).
+1. **Install the Mod Pack:** Open `retrorbis-grim-v1.0.0.zip`, open the `retrorbis-grim-v1.0.0/` folder inside it, and copy its contents (`glu32.dll` and the `RetrOrbis/` folder) into your *Grim Fandango Remastered* directory, next to `GrimFandango.exe`.
+2. **Install the HD Assets Pack:** Download `retrorbis-grim-hd-assets.retrorbis.part01` and `.part02` (or let the Launcher fetch them) and use **RetrOrbis Launcher** to verify and unpack `retrorbis-grim-hd-assets.retrorbis` into `RetrOrbis/grim/assets/`. *Download once — compatible with all releases.*
+3. **Launch the Game:** Start *Grim Fandango Remastered* normally, then press `F10` or click the top-right **RetrOrbis logo icon** to open the control panel.
 
 ## SHA-256 Checksums
 
