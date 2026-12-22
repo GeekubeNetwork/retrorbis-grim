@@ -22,12 +22,12 @@ It can be installed in one click with **RetrOrbis Launcher** or manually with no
 | --- | --- |
 | **HD Assets** | HD backgrounds (PNG), animated `.bm` doors and props, standalone HD sprites, and Media Foundation HD `.snm` movies, with automatic memory management for the 32-bit address space. |
 | **Scene Lighting, Reflections & Particles** | Per-room character reflections, painted-lamp glow, character light probes, depth-guided background occlusion, and stateless ambient particles driven by `retrorbis_grim-scene.tsv`. |
-| **Looks, Color Grading & CRT Emulation** | Curated visual Looks, per-zone color grading (`retrorbis_grim-zones.tsv`), curved CRT and scanlines, glass vignette, chromatic aberration, film grain, bloom, and smooth cross-fade transitions controlled by a global **Transition Speed** slider. |
+| **Looks, Shaders & CRT Emulation** | Custom post-processing shaders, curated visual Looks, per-zone color grading (`retrorbis_grim-zones.tsv`), curved CRT and scanlines, glass vignette, chromatic aberration, film grain, bloom, and smooth cross-fade transitions controlled by a global **Transition Speed** slider. |
 | **Extended 16:9 Widescreen** | True 16:9 presentation with adaptive edge curve, mouse and cursor remapping, and playable side areas. |
 | **Movie Post-Processing** | Optional debanding, FidelityFX-style CAS sharpening, and 16:9 framing for in-game movies. |
 | **Playtime Tracker** | Automatic session and cumulative playtime and launch counter stored in `RetrOrbis/grim/stats.toml`. |
 | **In-Game Panel (F10) & HUD Icon** | Art Deco **Calavera Café Royale** theme (plus Classic and Slate palettes), live user presets, real-time search, a clickable top-right pre-CRT **RetrOrbis logo icon** (hidden automatically during movies and the Welcome screen), customizable keybinds (`RetrOrbis/grim/config/keybinds.toml`), and externalized UI strings (`lang/en.toml`, `lang/it.toml`) with built-in fallback. |
-| **Hidden Easter Eggs** | Secret cheat-style codes and rare surprises tucked inside the F10 panel for true Grim veterans — no spoilers, happy hunting! |
+| **Hidden Easter Eggs** | Secret cheat-style codes, a hidden retro shader, and rare surprises tucked inside the F10 panel for true Grim veterans — no spoilers, happy hunting! |
 
 ## Installation
 
